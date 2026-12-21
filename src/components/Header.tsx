@@ -11,10 +11,49 @@ const LINKS = [
   { href: '#research', label: 'Research', index: '05' },
 ];
 
+type Theme = 'light' | 'dark';
+
+function SunIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z" />
+    </svg>
+  );
+}
+
 export default function Header() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [theme, setTheme] = useState<Theme>('light');
+
+  useEffect(() => {
+    const current = document.documentElement.dataset.theme;
+    const initial: Theme = current === 'dark' ? 'dark' : 'light';
+    setTheme(initial);
+  }, []);
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('mentix-theme', next);
+    } catch {
+      // Storage can be blocked; the toggle still works for this page view.
+    }
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) meta.content = next === 'dark' ? '#060a18' : '#f4f6fb';
+  };
 
   useEffect(() => {
     const hero = document.getElementById('top');
@@ -66,6 +105,15 @@ export default function Header() {
           </nav>
 
           <div className="headerActions">
+            <button
+              type="button"
+              className="themeBtn"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+            </button>
             <a className="headerPill headerPillLight" href={MANTIS_URL} target="_blank" rel="noopener noreferrer">
               Open Mantis <span aria-hidden="true">›</span>
             </a>

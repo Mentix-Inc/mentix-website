@@ -1,287 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { leadSpace } from '../data/showcase';
-import type { PreviewPoint } from '../data/types';
-
-const FONT_MONO = 'MantisMono, ui-monospace, monospace';
-
-function clusterOf(lb: { x: number; y: number }, points: PreviewPoint[]): number {
-  let best = 0;
-  let bestD = Infinity;
-  for (const pt of points) {
-    const dx = pt[0] - lb.x;
-    const dy = pt[1] - lb.y;
-    const d = dx * dx + dy * dy;
-    if (d < bestD) {
-      bestD = d;
-      best = pt[2];
-    }
-  }
-  return best;
-}
-
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-
-function MiniMap() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [hit, setHit] = useState<string | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const space = leadSpace;
-    const points = space.preview.points;
-    const labels = space.preview.labels;
-    const palette = space.preview.palette;
-    const labelClusters = labels.map((lb) => clusterOf(lb, points));
-
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let visible = true;
-    let raf = 0;
-    let activeLabel = -1;
-    const pointer = { x: -9999, y: -9999, active: false };
-    let labelPositions: { x: number; y: number }[] = [];
-
-    const draw = (now: number) => {
-      if (!width || !height) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.globalAlpha = 1;
-      ctx.clearRect(0, 0, width, height);
-
-      const bg = ctx.createRadialGradient(width * 0.5, height * 0.5, 0, width * 0.5, height * 0.5, width * 0.7);
-      bg.addColorStop(0, '#ffffff');
-      bg.addColorStop(1, '#f1f4fb');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, width, height);
-
-      ctx.fillStyle = 'rgba(10,20,64,0.07)';
-      for (let x = 22; x < width; x += 24) {
-        for (let y = 22; y < height; y += 24) {
-          ctx.beginPath();
-          ctx.arc(x, y, 0.7, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      const cx = width * 0.5;
-      const cy = height * 0.5;
-      const spanX = width * 0.8;
-      const spanY = height * 0.94;
-      const angle = reduced ? 0 : Math.sin(now * 0.00007) * 0.02;
-      const cosA = Math.cos(angle);
-      const sinA = Math.sin(angle);
-      const project = (nx: number, ny: number) => {
-        const dx = (nx - 0.5) * spanX;
-        const dy = (ny - 0.5) * spanY;
-        return [cx + dx * cosA - dy * sinA, cy + dx * sinA + dy * cosA] as const;
-      };
-
-      const lensR = Math.min(width, height) * 0.28;
-      const order = points.map((_, i) => i).sort((a, b) => points[a][2] - points[b][2]);
-      let lastCluster = -1;
-      for (const idx of order) {
-        const p = points[idx];
-        const c = p[2];
-        if (c !== lastCluster) {
-          lastCluster = c;
-          ctx.fillStyle = palette[c % palette.length];
-        }
-        const [sx, sy] = project(p[0], p[1]);
-        let alpha = 0.7;
-        let r = 1.35;
-        if (activeLabel >= 0) {
-          if (c === labelClusters[activeLabel]) {
-            alpha = 1;
-            r = 2.1;
-          } else {
-            alpha = 0.16;
-          }
-        }
-        if (pointer.active) {
-          const dx = sx - pointer.x;
-          const dy = sy - pointer.y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < lensR) {
-            const k = 1 - d / lensR;
-            alpha = Math.min(1, alpha + k * 0.35);
-            r += k * 0.9;
-          }
-        }
-        if (alpha <= 0.01) continue;
-        ctx.globalAlpha = alpha;
-        ctx.beginPath();
-        ctx.arc(sx, sy, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      // Labels.
-      labelPositions = [];
-      ctx.textBaseline = 'middle';
-      const boxes: { x1: number; y1: number; x2: number; y2: number }[] = [];
-      const labelOrder = labels.map((_, i) => i).sort((a, b) => (a === activeLabel ? -1 : b === activeLabel ? 1 : 0));
-      for (const i of labelOrder) {
-        const lb = labels[i];
-        const [lx, ly] = project(lb.x, lb.y);
-        labelPositions[i] = { x: lx, y: ly };
-        if (lx < 12 || lx > width - 12 || ly < 18 || ly > height - 18) continue;
-        const isActive = i === activeLabel;
-        const size = isActive ? 10.5 : 8.8;
-        ctx.font = `${isActive ? 600 : 500} ${size}px ${isActive ? '"Hanken Grotesk", Arial, sans-serif' : FONT_MONO}`;
-        const tw = ctx.measureText(lb.label).width;
-        const pad = isActive ? 7 : 0;
-        const bx1 = lx - 4;
-        const by1 = ly - size;
-        const bx2 = lx + tw + pad * 2 + 8;
-        const by2 = ly + size + 3;
-        if (!isActive && boxes.some((b) => bx1 < b.x2 && bx2 > b.x1 && by1 < b.y2 && by2 > b.y1)) continue;
-        boxes.push({ x1: bx1, y1: by1, x2: bx2, y2: by2 });
-        if (isActive) {
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = '#0a1440';
-          roundRect(ctx, lx + pad, ly - size - 4, tw + pad * 2, size * 2 + 6, 5);
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText(lb.label, lx + pad + pad, ly);
-        } else {
-          ctx.globalAlpha = 0.85;
-          ctx.lineJoin = 'round';
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = 'rgba(255,255,255,0.92)';
-          ctx.strokeText(lb.label, lx + 4, ly);
-          ctx.fillStyle = 'rgba(10,20,64,0.74)';
-          ctx.fillText(lb.label, lx + 4, ly);
-        }
-      }
-      ctx.globalAlpha = 1;
-    };
-
-    const loop = (now: number) => {
-      if (pointer.active || activeLabel >= 0) {
-        let nearest = -1;
-        let bestD = 44;
-        for (let i = 0; i < labelPositions.length; i++) {
-          const p = labelPositions[i];
-          if (!p) continue;
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < bestD) {
-            bestD = d;
-            nearest = i;
-          }
-        }
-        if (nearest !== activeLabel) {
-          activeLabel = nearest;
-          setHit(nearest >= 0 ? `${labels[nearest].label} · ${labels[nearest].sampled_point_count.toLocaleString('en-US')} pts` : null);
-        }
-      }
-      draw(now);
-      if (!reduced && visible && !document.hidden) {
-        raf = requestAnimationFrame(loop);
-      } else {
-        raf = 0;
-      }
-    };
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      draw(performance.now());
-    };
-
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
-    const io = new IntersectionObserver(
-      (entries) => {
-        visible = entries[0]?.isIntersecting ?? true;
-        if (visible && !reduced && !raf && !document.hidden) {
-          raf = requestAnimationFrame(loop);
-        }
-      },
-      { threshold: 0.05 },
-    );
-    io.observe(canvas);
-
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return;
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.active = true;
-      if (reduced) draw(performance.now());
-    };
-    const onLeave = () => {
-      pointer.active = false;
-      pointer.x = -9999;
-      pointer.y = -9999;
-      if (reduced) {
-        activeLabel = -1;
-        setHit(null);
-        draw(performance.now());
-      }
-    };
-    const onVisibility = () => {
-      if (!document.hidden && visible && !reduced && !raf) {
-        raf = requestAnimationFrame(loop);
-      }
-    };
-
-    canvas.addEventListener('pointermove', onMove);
-    canvas.addEventListener('pointerleave', onLeave);
-    document.addEventListener('visibilitychange', onVisibility);
-
-    if ('fonts' in document) {
-      (document as Document & { fonts: FontFaceSet }).fonts.ready.then(() => draw(performance.now()));
-    }
-    resize();
-    if (!reduced) raf = requestAnimationFrame(loop);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      canvas.removeEventListener('pointermove', onMove);
-      canvas.removeEventListener('pointerleave', onLeave);
-      document.removeEventListener('visibilitychange', onVisibility);
-    };
-  }, []);
-
-  return (
-    <div className="miniMapWrap">
-      <div className="miniMapTop">
-        <span className="mapMono">COVID-19 PBMC · {leadSpace.points.toLocaleString('en-US')} records</span>
-        <span className="miniMapReadout" aria-live="polite">{hit ?? 'Hover the map'}</span>
-      </div>
-      <canvas ref={canvasRef} className="miniMapCanvas" aria-label="Interactive preview of the COVID-19 PBMC map" />
-    </div>
-  );
-}
+import type { LandingPreview } from '../mantis/data/featuredSpaces';
+import { Icon } from '../mantis/visuals/workspace/icons';
+import { ToolRow } from '../mantis/visuals/workspace/ComposerPane';
+import MapPoster from '../mantis/visuals/MapPoster';
+import '../mantis/visuals/workspace/workspace.css';
 
 const MODELS = [
-  { name: 'OpenAI', note: 'Frontier models for teams that want managed capacity.' },
-  { name: 'vLLM', note: 'Open models served on infrastructure you control.' },
-  { name: 'Private', note: 'Runs inside your own environment and network.' },
+  { id: 'openai', name: 'OpenAI', logo: '/media/openai.svg', note: 'Frontier models, managed for your team.' },
+  { id: 'vllm', name: 'vLLM', logo: '/media/vllm.svg', note: 'Open models served on infrastructure you control.' },
+  { id: 'huggingface', name: 'Hugging Face', logo: '/media/hugging-face.svg', note: 'Open weights loaded from the Hugging Face Hub.' },
 ];
 
-const FILES = ['PDF', 'CSV', 'XLSX', 'PNG', 'MP4', 'WAV', 'PDB', 'SMI', 'JSON', 'TIF'];
+const MEDIA = [
+  { src: '/media/single-cell.webp', label: 'Single-cell' },
+  { src: '/media/genomics.webp', label: 'Genomics' },
+  { src: '/media/molecular.webp', label: 'Molecules' },
+  { src: '/media/research.webp', label: 'Research' },
+  { src: '/media/finance.webp', label: 'Finance' },
+  { src: '/media/geospatial.webp', label: 'Geospatial' },
+];
+
+const pbmc = leadSpace.preview;
+const pbmcPreview: LandingPreview = {
+  points: pbmc.points,
+  palette: pbmc.palette,
+  labels: pbmc.labels,
+  sourcePointCount: pbmc.sourcePointCount,
+};
 
 export default function PlatformMosaic() {
   const [model, setModel] = useState(0);
@@ -291,130 +37,194 @@ export default function PlatformMosaic() {
     <div className="mosaic">
       <article className="card cardSpaces" data-reveal>
         <div className="cardHead">
-          <span className="cardIcon iconBlue" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2" /><circle cx="12" cy="5" r="2" /><circle cx="18" cy="8" r="2" /><circle cx="8" cy="13" r="2" /><circle cx="14" cy="12" r="2" /><circle cx="19" cy="15" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="12" cy="18" r="2" /><circle cx="17" cy="20" r="2" /></svg>
-          </span>
+          <span className="cardIcon iconBlue" aria-hidden="true"><Icon name="layers" /></span>
           <div>
             <h3 className="cardTitle">Spaces</h3>
             <p className="cardText">Map and inspect complex, multi-source data.</p>
           </div>
         </div>
-        <MiniMap />
+        <div className="cardMap">
+          <MapPoster
+            geometry={undefined}
+            preview={pbmcPreview}
+            title={`Map of ${leadSpace.name}`}
+            spotlight
+            dot={9}
+            labelSets={[
+              { key: 'narrow', size: 34, budget: 5 },
+              { key: 'wide', size: 29, budget: 5 },
+            ]}
+          />
+        </div>
+        <div className="cardFoot">
+          <span className="cardMono">COVID-19 PBMC · {leadSpace.points.toLocaleString('en-US')} records</span>
+          <span className="cardMono">7 live Spaces · 295,292 records</span>
+        </div>
       </article>
 
-      <article className="card cardComposer" data-reveal style={{ '--d': '80ms' } as React.CSSProperties}>
+      <article className="card cardComposer" data-reveal style={{ '--d': '70ms' } as React.CSSProperties}>
         <div className="cardHead">
-          <span className="cardIcon iconLime" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 6h14v9H9l-4 3V6Z" /><path d="M9 10h6M9 12.6h4" /></svg>
-          </span>
+          <span className="cardIcon iconLime" aria-hidden="true"><Icon name="thread" /></span>
           <div>
             <h3 className="cardTitle">Composer</h3>
             <p className="cardText">Agents grounded in map context.</p>
           </div>
         </div>
-        <div className="chatMock" aria-hidden="true">
-          <div className="chatBubble user">Which clusters grew in 2024?</div>
-          <div className="chatBubble agent">
-            <span className="chatDots"><i /><i /><i /></span>
-            <span className="chatAgentBody">
-              <span className="shimmer w80" />
-              <span className="shimmer w60" />
-              <span className="shimmer w70" />
-            </span>
+        <div className="wsSnippet composerSnippet">
+          <div className="wsUser">Where does the platelet cluster sit?</div>
+          <div className="wsCard">
+            Platelets form a compact, separate cluster on the right side of the map.<span className="wsCite">1</span>
           </div>
-          <div className="chatFoot"><i /> Reads the map, cites clusters</div>
+          <div className="wsCardActions" aria-hidden="true">
+            <Icon name="copy" /><Icon name="thumbUp" /><Icon name="thumbDown" />
+          </div>
+        </div>
+        <div className="cardFoot">
+          <span className="cardMono">Reads the map</span>
+          <span className="cardMono">Cites clusters</span>
         </div>
       </article>
 
-      <article className="card cardMulti" data-reveal style={{ '--d': '120ms' } as React.CSSProperties}>
+      <article className="card cardConnectors" data-reveal style={{ '--d': '100ms' } as React.CSSProperties}>
         <div className="cardHead">
-          <span className="cardIcon iconNavy" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="11" height="11" rx="2" /><rect x="9" y="9" width="11" height="11" rx="2" /></svg>
-          </span>
+          <span className="cardIcon iconSoft" aria-hidden="true"><Icon name="library" /></span>
           <div>
-            <h3 className="cardTitle">Multimodal</h3>
-            <p className="cardText">Text, PDFs, tables, media, molecules, and biological data.</p>
+            <h3 className="cardTitle">Workspace connectors</h3>
+            <p className="cardText">Bring your documents and files into the map.</p>
           </div>
         </div>
-        <div className="fileField" aria-hidden="true">
-          {FILES.map((f, i) => (
-            <span className={`fileChip fc${i % 6}${i === 0 ? ' is-hot' : ''}`} key={f}>{f}</span>
-          ))}
+        <ul className="connList">
+          <li className="connRow">
+            <img src="/brand/google-logo.svg" alt="" width={22} height={22} />
+            <div>
+              <strong>Google Workspace</strong>
+              <span>Drive files into maps; answers out as Google Docs.</span>
+            </div>
+          </li>
+          <li className="connRow">
+            <svg className="msLogo" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="2" width="9" height="9" fill="#f25022" />
+              <rect x="13" y="2" width="9" height="9" fill="#7fba00" />
+              <rect x="2" y="13" width="9" height="9" fill="#00a4ef" />
+              <rect x="13" y="13" width="9" height="9" fill="#ffb900" />
+            </svg>
+            <div>
+              <strong>Microsoft 365</strong>
+              <span>OneDrive and SharePoint libraries into the same maps.</span>
+            </div>
+          </li>
+        </ul>
+        <div className="cardFoot">
+          <span className="cardMono">Google Workspace</span>
+          <span className="cardMono">Microsoft 365</span>
         </div>
       </article>
 
-      <article className="card cardFlow" data-reveal style={{ '--d': '160ms' } as React.CSSProperties}>
+      <article className="card cardModels" data-reveal style={{ '--d': '140ms' } as React.CSSProperties}>
         <div className="cardHead">
-          <span className="cardIcon iconMint" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.4" /><circle cx="18" cy="8" r="2.4" /><circle cx="9" cy="18" r="2.4" /><circle cx="19" cy="18" r="2.4" /><path d="M8 7l8 1M7 8l2 8M11 17l6-8M11 18h6" /></svg>
-          </span>
-          <div>
-            <h3 className="cardTitle">Workflows</h3>
-            <p className="cardText">Reusable, node-based data workflows.</p>
-          </div>
-        </div>
-        <div className="flowVisual" aria-hidden="true">
-          <svg viewBox="0 0 320 110" className="flowSvg">
-            <path className="flowEdge" d="M62 28 C 108 28, 108 78, 150 78" />
-            <path className="flowEdge delay" d="M62 80 C 110 80, 108 30, 150 30" />
-            <path className="flowEdge delay2" d="M206 54 C 238 54, 244 30, 268 30" />
-            <rect className="flowNode" x="14" y="16" width="48" height="24" rx="7" />
-            <rect className="flowNode accent" x="150" y="42" width="56" height="24" rx="7" />
-            <rect className="flowNode" x="268" y="18" width="42" height="24" rx="7" />
-            <circle className="flowPulse" cx="178" cy="54" r="4" />
-            <text x="38" y="31" textAnchor="middle">Ingest</text>
-            <text x="178" y="57" textAnchor="middle">Map</text>
-            <text x="289" y="33" textAnchor="middle">Ask</text>
-          </svg>
-        </div>
-      </article>
-
-      <article className="card cardModels" data-reveal style={{ '--d': '200ms' } as React.CSSProperties}>
-        <div className="cardHead">
-          <span className="cardIcon iconBlue" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" /></svg>
-          </span>
+          <span className="cardIcon iconBlue" aria-hidden="true"><Icon name="sparkle" /></span>
           <div>
             <h3 className="cardTitle">Models &amp; services</h3>
             <p className="cardText">Choose managed, open, or private models for each Space.</p>
           </div>
         </div>
-        <div className="modelSwitch" role="group" aria-label="Model service choices">
+        <div className="modelGrid" role="group" aria-label="Model provider">
           {MODELS.map((m, i) => (
             <button
-              key={m.name}
+              key={m.id}
               type="button"
-              className={i === model ? 'is-on' : ''}
+              className={`modelTile${i === model ? ' is-on' : ''}`}
               aria-pressed={i === model}
               onClick={() => setModel(i)}
             >
-              {m.name}
+              <img src={m.logo} alt="" width={26} height={26} />
+              <span>{m.name}</span>
             </button>
           ))}
         </div>
         <p className="modelNote"><i aria-hidden="true" />{current.name} — {current.note}</p>
       </article>
 
-      <article className="card cardDev" data-reveal style={{ '--d': '240ms' } as React.CSSProperties}>
+      <article className="card cardMulti" data-reveal style={{ '--d': '180ms' } as React.CSSProperties}>
         <div className="cardHead">
-          <span className="cardIcon iconLime" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 17h7" /></svg>
-          </span>
+          <span className="cardIcon iconNavy" aria-hidden="true"><Icon name="shapes" /></span>
           <div>
-            <h3 className="cardTitle">Developer tools</h3>
-            <p className="cardText">MCP server, CLI, SDK, notebooks, and APIs.</p>
+            <h3 className="cardTitle">Multimodal</h3>
+            <p className="cardText">Text, PDFs, tables, media, molecules, and biological data.</p>
           </div>
         </div>
-        <div className="codeMock" aria-hidden="true">
-          <div className="codeLine"><span className="c-dim">$</span> mantis spaces list</div>
-          <div className="codeLine c-indent">COVID-19 PBMC <span className="c-blue">59,572 records</span></div>
-          <div className="codeLine c-indent">Kinase inhibitors <span className="c-blue">26,970 records</span></div>
-          <div className="codeLine"><span className="c-dim">$</span> mantis ask &quot;Where do T cells sit?&quot;</div>
-          <div className="codeLine c-indent c-ok">✓ 4 clusters located · evidence linked<span className="codeCaret" /></div>
+        <div className="mediaGrid">
+          {MEDIA.map((m) => (
+            <figure key={m.label}>
+              <img src={m.src} alt="" loading="lazy" width={320} height={200} />
+              <figcaption>{m.label}</figcaption>
+            </figure>
+          ))}
         </div>
       </article>
 
-      <article className="card cardDark" data-reveal style={{ '--d': '280ms' } as React.CSSProperties}>
+      <article className="card cardFlow" data-reveal style={{ '--d': '220ms' } as React.CSSProperties}>
+        <div className="cardHead">
+          <span className="cardIcon iconLime" aria-hidden="true"><Icon name="flow" /></span>
+          <div>
+            <h3 className="cardTitle">Workflows</h3>
+            <p className="cardText">Reusable, node-based data workflows.</p>
+          </div>
+        </div>
+        <div className="wsSnippet flowSnippet">
+          <ToolRow
+            shown
+            title="Read space context"
+            duration="1s"
+            kind="get_space_context"
+            detail="COVID-19 PBMC"
+            result="59,572 records"
+            resulted
+          />
+          <ToolRow
+            shown
+            title="Search this map"
+            duration="2s"
+            kind="search"
+            detail="platelets"
+            result="Platelets cluster in focus"
+            resulted
+          />
+          <ToolRow
+            shown
+            title="Compare groups"
+            duration="2s"
+            kind="compare"
+            detail="severe COVID-19 vs severe influenza"
+            result="Comparison ready"
+            resulted
+          />
+        </div>
+      </article>
+
+      <article className="card cardDev" data-reveal style={{ '--d': '260ms' } as React.CSSProperties}>
+        <div className="cardHead">
+          <span className="cardIcon iconBlue" aria-hidden="true"><Icon name="note" /></span>
+          <div>
+            <h3 className="cardTitle">Developer tools</h3>
+            <p className="cardText">MCP server, CLI, SDK, notebooks, and agent skills.</p>
+          </div>
+        </div>
+        <div className="cliMock" aria-hidden="true">
+          <div className="cliLine"><span className="cliPrompt">$</span> mantis spaces list</div>
+          <div className="cliLine cliOut">COVID-19 PBMC <span>59,572 records</span></div>
+          <div className="cliLine cliOut">Kinase inhibitors <span>26,970 records</span></div>
+          <div className="cliLine"><span className="cliPrompt">$</span> mantis composer run \</div>
+          <div className="cliLine cliOS">&quot;Where do platelets sit?&quot; --wait</div>
+          <div className="cliLine cliOk">✓ 1 cluster in focus · evidence linked</div>
+        </div>
+        <div className="cardFoot">
+          <span className="cardMono">mantis-cli</span>
+          <span className="cardMono">MCP · SDK</span>
+        </div>
+      </article>
+
+      <article className="card cardDark" data-reveal style={{ '--d': '300ms' } as React.CSSProperties}>
         <p className="cardDarkEyebrow">Bring your own data</p>
         <h3 className="cardDarkTitle">See it on your corpus.</h3>
         <p className="cardDarkText">Bring one team, one dataset, or one question. We will map it with you and show you the evidence.</p>

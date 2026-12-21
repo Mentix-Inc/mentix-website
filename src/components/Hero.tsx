@@ -369,7 +369,7 @@ export default function Hero() {
         </a>
         <div className="heroChip heroChipRight">
           <span>
-            <strong>Built on research from MIT CSAIL</strong>
+            <strong>Licensed from the Kellis Lab at MIT CSAIL</strong>
             <small>
               <a href={MANTIS_URL} target="_blank" rel="noopener noreferrer">Open Mantis ↗</a>
             </small>

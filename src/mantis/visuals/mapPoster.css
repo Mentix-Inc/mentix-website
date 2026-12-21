@@ -1,0 +1,93 @@
+/* Real Mantis map poster (SVG) styles, adapted from the Mantis marketing site. */
+
+.mapPosterVis {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.mapLayersVis path {
+  opacity: 0.9;
+}
+
+.mapLabelVis {
+  font-family: var(--sans);
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--map-label-halo, rgb(250 249 245 / 0.92));
+  stroke-width: 0.2em;
+  stroke-linejoin: round;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.mapLeaderVis {
+  color: var(--ink);
+  opacity: 0.5;
+}
+
+.mapLeaderVis line {
+  stroke: currentcolor;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.mapLeaderVis circle {
+  fill: currentcolor;
+}
+
+.mapLabelsVis .mapLabelVis.isFadedVis {
+  opacity: 0.25;
+}
+
+.mapLabelsVis .mapLeaderVis.isFadedVis {
+  opacity: 0.12;
+}
+
+.mapLabelsVis[data-labels='wide'] {
+  display: none;
+}
+
+@media (width >= 1024px) {
+  .mapLabelsVis[data-labels='narrow'] {
+    display: none;
+  }
+
+  .mapLabelsVis[data-labels='wide'] {
+    display: inline;
+  }
+}
+
+.isSpotlightVis .mapSpotLayerVis {
+  animation: spotDotVis var(--spot-cycle) ease-in-out infinite;
+  animation-delay: var(--spot-delay);
+}
+
+.isSpotlightVis .mapLabelVis,
+.isSpotlightVis .mapLeaderVis {
+  opacity: 0;
+  animation: spotLabelVis var(--spot-cycle) ease-in-out infinite;
+  animation-delay: var(--spot-delay);
+}
+
+@keyframes spotDotVis {
+  0%, 21%, 100% {
+    stroke-width: calc(var(--spot-dot) * 1px);
+    opacity: 0.9;
+  }
+
+  4%, 17% {
+    stroke-width: calc(var(--spot-dot) * 1.55px);
+    opacity: 1;
+  }
+}
+
+@keyframes spotLabelVis {
+  0%, 21%, 100% {
+    opacity: 0;
+  }
+
+  4%, 17% {
+    opacity: 1;
+  }
+}

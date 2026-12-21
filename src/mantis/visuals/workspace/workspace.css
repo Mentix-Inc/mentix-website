@@ -1,0 +1,1495 @@
+/* ==========================================================================
+   Workspace mockup: the Mantis workspace as an app window.
+
+   Every size is in design pixels (`--u`), which scale with the window's
+   container, so the mockup keeps the product's density at any width:
+   1440 design pixels wide with three panes, 900 with Composer and map, and
+   400 with one pane at a time on phones.
+   ======================================================================== */
+
+.wsFrame {
+  container-type: inline-size;
+  inline-size: 100%;
+}
+
+.wsWindow {
+  --u: calc(100cqw / 1440);
+  --ws-ink: #1f1f1d;
+  --ws-muted: #6b6a66;
+  --ws-faint: #8d8b86;
+  --ws-line: #e6e4df;
+  --ws-panel: #ffffff;
+  --ws-ground: #f4f3f0;
+  --ws-blue: #2f6fde;
+  --ws-blue-soft: #e8effc;
+  --ws-green: #2f8a6a;
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--u) * 56) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: 1440 / 860;
+  overflow: hidden;
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 14);
+  background: var(--ws-ground);
+  box-shadow: 0 calc(var(--u) * 30) calc(var(--u) * 80) calc(var(--u) * -30) rgb(31 31 29 / 0.28);
+  color: var(--ws-ink);
+  font-family: var(--font-neo-sans, ui-sans-serif, system-ui, sans-serif);
+  font-size: calc(var(--u) * 13);
+  line-height: 1.35;
+  text-align: start;
+  user-select: none;
+}
+
+.wsIcon {
+  flex: none;
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: middle;
+}
+
+.wsIcon > path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wsMono {
+  font-family: var(--font-label, ui-monospace, monospace);
+}
+
+/* ---- Rail ---- */
+
+.wsRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  padding-block: calc(var(--u) * 12);
+  border-inline-end: 1px solid var(--ws-line);
+  background: #f8f7f4;
+  color: #3b3a37;
+  font-size: calc(var(--u) * 21);
+}
+
+.wsRailToggle {
+  margin-block-end: calc(var(--u) * 8);
+  font-size: calc(var(--u) * 19);
+}
+
+.wsRailBtn {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--u) * 38);
+  block-size: calc(var(--u) * 38);
+  border-radius: calc(var(--u) * 10);
+}
+
+.wsRailBtn.isActiveWs {
+  background: #fff;
+  box-shadow: 0 1px calc(var(--u) * 3) rgb(31 31 29 / 0.12);
+}
+
+/* ---- Top bar ---- */
+
+.wsMain {
+  display: grid;
+  grid-template-rows: calc(var(--u) * 50) minmax(0, 1fr);
+  min-inline-size: 0;
+}
+
+.wsTop {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  padding-inline: calc(var(--u) * 12);
+  border-block-end: 1px solid var(--ws-line);
+  background: #f8f7f4;
+  font-size: calc(var(--u) * 13);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.wsMark {
+  inline-size: calc(var(--u) * 24);
+  block-size: calc(var(--u) * 24);
+  border-radius: calc(var(--u) * 6);
+}
+
+.wsSlash {
+  color: #c4c2bc;
+}
+
+.wsCrumb {
+  font-weight: 600;
+}
+
+.wsCrumbThread {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  color: #3b3a37;
+}
+
+.wsMenus {
+  display: inline-flex;
+  gap: calc(var(--u) * 11);
+  margin-inline-start: calc(var(--u) * 8);
+  padding-inline-start: calc(var(--u) * 14);
+  border-inline-start: 1px solid var(--ws-line);
+  color: #3b3a37;
+}
+
+.wsSync {
+  display: inline-flex;
+  gap: calc(var(--u) * 10);
+  padding-inline: calc(var(--u) * 6);
+  color: #55534f;
+  font-size: calc(var(--u) * 16);
+}
+
+.wsSync .wsIcon:last-child {
+  color: var(--ws-green);
+}
+
+.wsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 5) calc(var(--u) * 10);
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 8);
+  background: #fff;
+}
+
+.wsThreads em {
+  color: var(--ws-faint);
+  font-style: normal;
+}
+
+.wsDot {
+  inline-size: calc(var(--u) * 6);
+  block-size: calc(var(--u) * 6);
+  border-radius: 50%;
+  background: #8d8b86;
+}
+
+.wsSep {
+  color: #b9b7b1;
+}
+
+.wsLoaded {
+  margin-inline-start: auto;
+}
+
+.wsCount {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: calc(var(--u) * 18);
+  padding-inline: calc(var(--u) * 4);
+  border-radius: 999px;
+  background: #e3f4ec;
+  color: var(--ws-green);
+  font-size: calc(var(--u) * 11.5);
+}
+
+.wsTopIcons {
+  display: inline-flex;
+  gap: calc(var(--u) * 14);
+  padding-inline: calc(var(--u) * 4);
+  color: #55534f;
+  font-size: calc(var(--u) * 17);
+}
+
+.wsAvatar {
+  flex: none;
+  inline-size: calc(var(--u) * 30);
+  block-size: calc(var(--u) * 30);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e9c9a8, #9c6b4a 70%);
+}
+
+.wsTag {
+  position: absolute;
+  inset-block-end: calc(var(--u) * 12);
+  inset-inline-start: calc(var(--u) * 12);
+  z-index: 3;
+  padding: calc(var(--u) * 3) calc(var(--u) * 8);
+  border: 1px solid var(--ws-line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--ws-muted);
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: calc(var(--u) * 10);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---- Body and panes ---- */
+
+.wsBody {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: calc(var(--u) * 390) minmax(0, 1fr) calc(var(--u) * 268);
+  gap: calc(var(--u) * 10);
+  min-block-size: 0;
+  padding: calc(var(--u) * 10);
+}
+
+.wsComposer,
+.wsMap,
+.wsClusters {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 14);
+  background: var(--ws-panel);
+}
+
+.wsPaneHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 8) calc(var(--u) * 10);
+}
+
+.wsTab {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 7);
+  padding: calc(var(--u) * 6) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 9);
+  background: #f1f0ec;
+  font-size: calc(var(--u) * 14);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.wsTab .wsIcon {
+  color: #3c6fd8;
+  font-size: calc(var(--u) * 16);
+}
+
+.wsComposer .wsTab.isActiveWs {
+  border-block-end: 2px solid var(--ws-green);
+  background: #eaf3ee;
+  color: #1d5c46;
+}
+
+.wsComposer .wsTab .wsIcon {
+  color: #1d5c46;
+}
+
+.wsTabClose {
+  font-size: calc(var(--u) * 13) !important;
+}
+
+.wsHeadIcons {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  color: #55534f;
+  font-size: calc(var(--u) * 17);
+}
+
+.wsHeadCount {
+  color: var(--ws-faint);
+  font-size: calc(var(--u) * 14);
+}
+
+/* ---- Composer ---- */
+
+.wsComposer {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0) 40%, rgb(242 214 222 / 0.55) 100%),
+    linear-gradient(160deg, #e9eef3 0%, #eef0f2 45%, #f3e7ea 100%);
+}
+
+.wsComposer .wsPaneHead {
+  background: rgb(255 255 255 / 0.75);
+}
+
+.wsAgentRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 9);
+  padding: calc(var(--u) * 6) calc(var(--u) * 12) calc(var(--u) * 9);
+  border-block-end: 1px solid rgb(31 31 29 / 0.06);
+  background: rgb(255 255 255 / 0.75);
+  color: #3b3a37;
+  font-size: calc(var(--u) * 14);
+}
+
+.wsAgentRow > .wsIcon {
+  font-size: calc(var(--u) * 17);
+}
+
+.wsSpinner {
+  flex: none;
+  inline-size: calc(var(--u) * 14);
+  block-size: calc(var(--u) * 14);
+  border: calc(var(--u) * 2) dotted #8d8b86;
+  border-radius: 50%;
+}
+
+.wsSpinner.isSpinningWs {
+  animation: wsSpin 1.4s linear infinite;
+}
+
+@keyframes wsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wsAgentState {
+  color: #55534f;
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: calc(var(--u) * 12.5);
+}
+
+.wsAgentTools {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  margin-inline-start: auto;
+  font-size: calc(var(--u) * 17);
+}
+
+.wsMini {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 3) calc(var(--u) * 6);
+  border-radius: calc(var(--u) * 8);
+  background: #fff;
+  font-size: calc(var(--u) * 13);
+}
+
+.wsMini .wsIcon {
+  font-size: calc(var(--u) * 16);
+}
+
+.wsBadgeDot {
+  position: absolute;
+  inset-block-start: calc(var(--u) * 1);
+  inset-inline-end: calc(var(--u) * 1);
+  inline-size: calc(var(--u) * 6);
+  block-size: calc(var(--u) * 6);
+  border-radius: 50%;
+  background: var(--ws-green);
+}
+
+.wsFeed {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+  padding-inline: calc(var(--u) * 16);
+}
+
+.wsFeedInner {
+  position: absolute;
+  inset-inline: calc(var(--u) * 16);
+  inset-block-end: calc(var(--u) * 8);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 10);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wsReveal {
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 6));
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.wsReveal.isShownWs {
+  opacity: 1;
+  transform: none;
+}
+
+.wsUser {
+  align-self: flex-end;
+  max-inline-size: 86%;
+  padding: calc(var(--u) * 9) calc(var(--u) * 13);
+  border-radius: calc(var(--u) * 14) calc(var(--u) * 14) calc(var(--u) * 4) calc(var(--u) * 14);
+  background: #1f2a33;
+  color: #f5f4f0;
+  font-size: calc(var(--u) * 13.5);
+  line-height: 1.45;
+}
+
+.wsCard {
+  padding: calc(var(--u) * 13) calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 14);
+  background: #fff;
+  box-shadow: 0 1px calc(var(--u) * 3) rgb(31 31 29 / 0.06);
+  color: #2b2a27;
+  font-size: calc(var(--u) * 13.5);
+  line-height: 1.5;
+}
+
+.wsCardActions {
+  display: flex;
+  gap: calc(var(--u) * 16);
+  padding: calc(var(--u) * 8) calc(var(--u) * 4) 0;
+  color: #55534f;
+  font-size: calc(var(--u) * 15);
+}
+
+.wsTool {
+  padding-inline: calc(var(--u) * 2);
+  color: #2b2a27;
+}
+
+.wsToolHead {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  font-size: calc(var(--u) * 13.5);
+}
+
+.wsToolTitle {
+  margin-inline-end: auto;
+}
+
+.wsRunning {
+  padding: calc(var(--u) * 2) calc(var(--u) * 8);
+  border-radius: calc(var(--u) * 6);
+  background: #e2f3e7;
+  color: #2a7a45;
+  font-size: calc(var(--u) * 11.5);
+  opacity: 0;
+}
+
+.wsRunning.isOnWs {
+  opacity: 1;
+}
+
+.wsToolTime {
+  min-inline-size: calc(var(--u) * 26);
+  color: var(--ws-muted);
+  font-size: calc(var(--u) * 12.5);
+  text-align: end;
+}
+
+.wsToolChevron {
+  color: var(--ws-faint);
+}
+
+.wsToolCall {
+  overflow: hidden;
+  margin-block-start: calc(var(--u) * 3);
+  color: #55534f;
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: calc(var(--u) * 11.5);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wsToolResult {
+  margin-block-start: calc(var(--u) * 5);
+  color: #3b3a37;
+  font-size: calc(var(--u) * 12.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.wsToolResult.isShownWs {
+  opacity: 1;
+}
+
+.wsAnswer {
+  position: relative;
+  display: block;
+}
+
+.wsAnswerGhost {
+  visibility: hidden;
+}
+
+.wsAnswerLive {
+  position: absolute;
+  inset: 0;
+}
+
+.wsCaret {
+  display: inline-block;
+  inline-size: calc(var(--u) * 2);
+  block-size: 1em;
+  margin-inline-start: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: wsBlink 1s steps(2) infinite;
+}
+
+@keyframes wsBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.wsCite {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: calc(var(--u) * 17);
+  block-size: calc(var(--u) * 17);
+  margin-inline: calc(var(--u) * 2);
+  padding-inline: calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 5);
+  background: var(--ws-blue-soft);
+  color: var(--ws-blue);
+  font-size: calc(var(--u) * 10.5);
+  font-weight: 600;
+  vertical-align: 0.1em;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wsCite.isActiveWs {
+  background: var(--ws-blue);
+  color: #fff;
+  box-shadow: 0 0 0 calc(var(--u) * 3) rgb(47 111 222 / 0.2);
+}
+
+.wsCite.isHiddenWs {
+  visibility: hidden;
+}
+
+.wsComposerFoot {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 4) calc(var(--u) * 10) calc(var(--u) * 10);
+}
+
+.wsStatus {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 9);
+  padding: calc(var(--u) * 9) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 14);
+  background: #fff;
+  box-shadow: 0 1px calc(var(--u) * 3) rgb(31 31 29 / 0.06);
+  font-size: calc(var(--u) * 13.5);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.wsStatus.isShownWs {
+  opacity: 1;
+}
+
+.wsStatusDot {
+  inline-size: calc(var(--u) * 9);
+  block-size: calc(var(--u) * 9);
+  border-radius: 50%;
+  background: radial-gradient(circle, #2f8a6a 40%, #f1c75a 41%);
+}
+
+.wsStatusLabel {
+  font-weight: 500;
+}
+
+.wsStatusDetail {
+  flex: 1;
+  overflow: hidden;
+  color: #55534f;
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: calc(var(--u) * 11.5);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wsStatusTime {
+  color: #55534f;
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: calc(var(--u) * 12);
+}
+
+.wsStatusTasks {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 3);
+  font-size: calc(var(--u) * 13);
+}
+
+.wsInput {
+  padding: calc(var(--u) * 12) calc(var(--u) * 14) calc(var(--u) * 10);
+  border: 1px solid #dad8d2;
+  border-radius: calc(var(--u) * 16);
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 18) calc(var(--u) * -10) rgb(31 31 29 / 0.25);
+}
+
+.wsInputText {
+  display: flex;
+  gap: calc(var(--u) * 8);
+  overflow: hidden;
+  min-block-size: calc(var(--u) * 40);
+  font-size: calc(var(--u) * 14);
+  white-space: nowrap;
+}
+
+.wsPrompt {
+  color: #55534f;
+  font-family: var(--font-label, ui-monospace, monospace);
+}
+
+.wsPlaceholder {
+  overflow: hidden;
+  color: var(--ws-muted);
+  text-overflow: ellipsis;
+}
+
+.wsTyped {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wsInputRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  color: #3b3a37;
+  font-size: calc(var(--u) * 12.5);
+  white-space: nowrap;
+}
+
+.wsInputBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+}
+
+.wsInputBtn .wsIcon {
+  font-size: calc(var(--u) * 15);
+}
+
+.wsInputEnd {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  margin-inline-start: auto;
+}
+
+.wsRing {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: calc(var(--u) * 26);
+  block-size: calc(var(--u) * 26);
+  font-size: calc(var(--u) * 9.5);
+  font-weight: 600;
+}
+
+.wsRing svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.wsModel {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+}
+
+.wsModel .wsMono {
+  color: var(--ws-green);
+}
+
+.wsMic {
+  font-size: calc(var(--u) * 17);
+}
+
+.wsSend {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--u) * 32);
+  block-size: calc(var(--u) * 32);
+  border-radius: 50%;
+  background: #e9e7e2;
+  color: #55534f;
+  font-size: calc(var(--u) * 15);
+}
+
+.wsSend .wsIcon {
+  transform: rotate(-90deg);
+}
+
+.wsSend.isStopWs {
+  background: #d4372a;
+}
+
+.wsStopSquare {
+  inline-size: calc(var(--u) * 11);
+  block-size: calc(var(--u) * 11);
+  border-radius: calc(var(--u) * 2);
+  background: #fff;
+}
+
+/* ---- Map ---- */
+
+.wsMapTab {
+  background: #eef1f8;
+}
+
+.wsMapBody {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  background-color: #fbfbfa;
+  background-image:
+    linear-gradient(rgb(31 31 29 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(31 31 29 / 0.035) 1px, transparent 1px);
+  background-size: calc(var(--u) * 28) calc(var(--u) * 28);
+}
+
+.wsMapDrawing {
+  position: absolute;
+  inset: calc(var(--u) * 54) calc(var(--u) * 54) calc(var(--u) * 8) calc(var(--u) * 58);
+}
+
+.wsMapDrawing > canvas,
+.wsMapDrawing > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.wsToolRail {
+  position: absolute;
+  inset-block-start: calc(var(--u) * 12);
+  inset-inline-start: calc(var(--u) * 10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  padding: calc(var(--u) * 6);
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 12);
+  background: #fff;
+  color: #55534f;
+  font-size: calc(var(--u) * 17);
+}
+
+.wsToolBtn {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--u) * 30);
+  block-size: calc(var(--u) * 30);
+  border-radius: calc(var(--u) * 8);
+}
+
+.wsToolBtn.isActiveWs {
+  background: var(--ws-blue-soft);
+  color: var(--ws-blue);
+}
+
+.wsToolSep {
+  inline-size: calc(var(--u) * 22);
+  block-size: 1px;
+  background: var(--ws-line);
+}
+
+.wsSearch {
+  position: absolute;
+  inset-block-start: calc(var(--u) * 12);
+  inset-inline: calc(var(--u) * 72) calc(var(--u) * 28);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 9);
+  padding: calc(var(--u) * 6) calc(var(--u) * 10) calc(var(--u) * 6) calc(var(--u) * 14);
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 12);
+  background: #fff;
+  font-size: calc(var(--u) * 14);
+}
+
+.wsSearchIcon {
+  color: #55534f;
+  font-size: calc(var(--u) * 17);
+}
+
+.wsSearchPlaceholder {
+  flex: 1;
+  color: var(--ws-faint);
+}
+
+.wsSearchText {
+  flex: 1;
+  overflow: hidden;
+  color: var(--ws-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wsModes {
+  display: inline-flex;
+  gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 2);
+  border-radius: calc(var(--u) * 9);
+  background: #f1f0ec;
+  font-size: calc(var(--u) * 12.5);
+  white-space: nowrap;
+}
+
+.wsMode {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 4) calc(var(--u) * 9);
+  border-radius: calc(var(--u) * 7);
+  color: #3b3a37;
+}
+
+.wsMode.isActiveWs {
+  background: #fff;
+  box-shadow: 0 1px calc(var(--u) * 2) rgb(31 31 29 / 0.1);
+  color: var(--ws-blue);
+}
+
+.wsSearchFilter {
+  color: #55534f;
+  font-size: calc(var(--u) * 17);
+}
+
+.wsMinimap {
+  position: absolute;
+  inset-block-start: calc(var(--u) * 62);
+  inset-inline-end: calc(var(--u) * 54);
+  inline-size: calc(var(--u) * 132);
+  block-size: calc(var(--u) * 120);
+  padding: calc(var(--u) * 4);
+  border: calc(var(--u) * 1.5) solid #3b3a37;
+  background: #e7e8ee;
+  box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 14) rgb(31 31 29 / 0.12);
+}
+
+.wsMinimap > canvas,
+.wsMinimap > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.wsViewCard {
+  position: absolute;
+  inset-block-end: calc(var(--u) * 12);
+  inset-inline-start: calc(var(--u) * 70);
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: calc(var(--u) * 6) calc(var(--u) * 10);
+  padding: calc(var(--u) * 10) calc(var(--u) * 12);
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 12);
+  background: #fff;
+  font-size: calc(var(--u) * 12.5);
+}
+
+.wsViewLabel.wsStrong {
+  font-weight: 600;
+}
+
+.wsSelect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 10);
+  min-inline-size: calc(var(--u) * 72);
+  padding: calc(var(--u) * 2) calc(var(--u) * 6);
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 5);
+}
+
+.wsSelect.wsWide {
+  min-inline-size: calc(var(--u) * 150);
+}
+
+.wsSeg {
+  display: inline-flex;
+  gap: calc(var(--u) * 10);
+}
+
+.wsSeg b {
+  padding-inline: calc(var(--u) * 6);
+  border-radius: calc(var(--u) * 5);
+  background: var(--ws-blue-soft);
+  color: var(--ws-blue);
+  font-weight: 500;
+}
+
+.wsViewValue {
+  color: var(--ws-muted);
+  text-align: end;
+}
+
+.wsActionRail {
+  position: absolute;
+  inset-block-end: calc(var(--u) * 12);
+  inset-inline-end: calc(var(--u) * 10);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 6);
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 14);
+  background: #fff;
+  color: #55534f;
+  font-size: calc(var(--u) * 16);
+}
+
+.wsActionBtn {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--u) * 30);
+  block-size: calc(var(--u) * 30);
+  border-radius: calc(var(--u) * 9);
+}
+
+.wsActionBtn.isActiveWs {
+  background: var(--ws-blue-soft);
+  color: var(--ws-blue);
+}
+
+.wsRecord {
+  position: absolute;
+  z-index: 2;
+  inline-size: calc(var(--u) * 210);
+  padding: calc(var(--u) * 10) calc(var(--u) * 12);
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 10);
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 22) calc(var(--u) * -8) rgb(31 31 29 / 0.3);
+  font-size: calc(var(--u) * 12);
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 4));
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.wsRecord.isShownWs {
+  opacity: 1;
+  transform: none;
+}
+
+.wsRecord b {
+  display: block;
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: calc(var(--u) * 11.5);
+  font-weight: 500;
+}
+
+.wsRecord span {
+  display: block;
+  margin-block-start: calc(var(--u) * 3);
+  color: var(--ws-muted);
+}
+
+/* ---- Clusters & Bags ---- */
+
+.wsFilter {
+  margin: calc(var(--u) * 2) calc(var(--u) * 12) calc(var(--u) * 8);
+  padding: calc(var(--u) * 9) calc(var(--u) * 11);
+  border: 1px solid var(--ws-line);
+  border-radius: calc(var(--u) * 6);
+  color: var(--ws-faint);
+  font-size: calc(var(--u) * 13.5);
+}
+
+.wsRegular {
+  align-self: flex-start;
+  margin: 0 calc(var(--u) * 12) calc(var(--u) * 6);
+  padding: calc(var(--u) * 7) calc(var(--u) * 12);
+  border-radius: calc(var(--u) * 6);
+  background: #eceae5;
+  font-size: calc(var(--u) * 14);
+}
+
+.wsClusterList {
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 calc(var(--u) * 8);
+  list-style: none;
+}
+
+.wsCluster {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 9);
+  padding: calc(var(--u) * 7) calc(var(--u) * 6);
+  border-radius: calc(var(--u) * 7);
+  color: #55534f;
+  font-size: calc(var(--u) * 16);
+  transition: background 0.3s ease;
+}
+
+.wsCluster.isFocusWs {
+  background: var(--ws-blue-soft);
+}
+
+.wsSwatch {
+  flex: none;
+  inline-size: calc(var(--u) * 5);
+  block-size: calc(var(--u) * 26);
+  border-radius: calc(var(--u) * 2);
+}
+
+.wsClusterName {
+  flex: 1;
+  overflow: hidden;
+  color: var(--ws-ink);
+  font-size: calc(var(--u) * 13.5);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wsEye {
+  color: var(--ws-blue);
+}
+
+.wsBags {
+  padding: calc(var(--u) * 6) calc(var(--u) * 12) calc(var(--u) * 12);
+  border-block-start: 1px solid var(--ws-line);
+}
+
+.wsBagsHead {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  margin: 0 0 calc(var(--u) * 8);
+  color: #55534f;
+  font-size: calc(var(--u) * 11.5);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.wsBagsHead span {
+  flex: 0 0 calc(var(--u) * 48);
+  block-size: calc(var(--u) * 3);
+  border-radius: 9px;
+  background: var(--ws-line);
+}
+
+.wsBagButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 6);
+}
+
+.wsChipBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  padding: calc(var(--u) * 5) calc(var(--u) * 10);
+  border-radius: calc(var(--u) * 8);
+  background: #f1f0ec;
+  color: #55534f;
+  font-size: calc(var(--u) * 12.5);
+}
+
+.wsBagSlot {
+  position: relative;
+  display: grid;
+  min-block-size: calc(var(--u) * 92);
+  margin-block-start: calc(var(--u) * 10);
+}
+
+.wsBagsEmpty,
+.wsBag {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.wsBagsEmpty.isShownWs,
+.wsBag.isShownWs {
+  opacity: 1;
+}
+
+.wsBagsEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 4);
+  color: #55534f;
+  font-size: calc(var(--u) * 12);
+  text-align: center;
+}
+
+.wsBagsEmpty b {
+  color: var(--ws-ink);
+}
+
+.wsBagsEmpty > b {
+  font-size: calc(var(--u) * 13.5);
+}
+
+.wsBagsEmptyIcon {
+  font-size: calc(var(--u) * 22);
+}
+
+.wsBag {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: calc(var(--u) * 9);
+  padding: calc(var(--u) * 8) calc(var(--u) * 10);
+  border: 1px solid #c9d8f6;
+  border-radius: calc(var(--u) * 9);
+  background: #f5f8fe;
+  font-size: calc(var(--u) * 13);
+}
+
+.wsBagName {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wsBagCount {
+  color: var(--ws-muted);
+  font-family: var(--font-label, ui-monospace, monospace);
+  font-size: calc(var(--u) * 11.5);
+}
+
+/* ---- Cursor ---- */
+
+.wsCursor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 4;
+  inline-size: calc(var(--u) * 20);
+  block-size: calc(var(--u) * 20);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.wsCursor svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
+}
+
+.wsCursor .wsClick {
+  position: absolute;
+  inset-block-start: calc(var(--u) * -10);
+  inset-inline-start: calc(var(--u) * -10);
+  inline-size: calc(var(--u) * 20);
+  block-size: calc(var(--u) * 20);
+  border-radius: 50%;
+  background: rgb(47 111 222 / 0.28);
+}
+
+/* ---- Two panes: Composer and map ---- */
+
+@container (width < 980px) {
+  .wsWindow {
+    --u: calc(100cqw / 900);
+    aspect-ratio: 900 / 620;
+  }
+
+  .wsBody {
+    grid-template-columns: calc(var(--u) * 340) minmax(0, 1fr);
+  }
+
+  .wsClusters,
+  .wsMenus,
+  .wsSync,
+  .wsTopIcons,
+  .wsThreads {
+    display: none;
+  }
+
+  .wsMinimap {
+    display: none;
+  }
+}
+
+/* ---- One pane at a time ---- */
+
+@container (width < 600px) {
+  .wsWindow {
+    --u: calc(100cqw / 400);
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: 400 / 640;
+  }
+
+  .wsRail,
+  .wsSpaces,
+  .wsCrumbThread,
+  .wsCrumbThread + .wsSlash,
+  .wsViewCard,
+  .wsActionRail,
+  .wsModes,
+  .wsSearchFilter {
+    display: none;
+  }
+
+  .wsCrumbThread,
+  .wsMain .wsSlash:nth-of-type(2) {
+    display: none;
+  }
+
+  .wsBody {
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(var(--u) * 8);
+  }
+
+  .wsComposer,
+  .wsMap {
+    grid-area: 1 / 1;
+  }
+
+  /* One pane at a time; the other is not laid out at all, so a phone's
+     first paint skips the map drawing it cannot see. */
+  .wsWindow[data-phone-pane='composer'] .wsMap,
+  .wsWindow[data-phone-pane='map'] .wsComposer {
+    display: none;
+  }
+
+  .wsMapDrawing {
+    inset: calc(var(--u) * 56) calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 52);
+  }
+
+  .wsSearch {
+    inset-inline: calc(var(--u) * 60) calc(var(--u) * 10);
+  }
+
+  .wsToolRail .wsToolBtn:nth-child(n + 5) {
+    display: none;
+  }
+
+  .wsToolRail .wsToolSep {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wsReveal,
+  .wsFeedInner,
+  .wsSpinner.isSpinningWs,
+  .wsCaret {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ---- Feed wrapper, demo controls ---- */
+
+.wsFeedFade {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 12);
+  transition: opacity 0.4s ease;
+}
+
+.wsDemo {
+  position: relative;
+}
+
+.wsDemoStage {
+  position: relative;
+}
+
+.wsDemoLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.wsDemoLayer.isReadyWs {
+  opacity: 1;
+}
+
+.wsControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 36px;
+  margin-block-start: 14px;
+  color: var(--color-gray-700, #55534f);
+  font-size: 14px;
+}
+
+.wsCaption {
+  flex: 1;
+  margin: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wsCaption::before {
+  content: '';
+  display: inline-block;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-end: 10px;
+  border-radius: 50%;
+  background: #ae5630;
+  vertical-align: 0.15em;
+}
+
+.wsControlBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding-inline: 12px;
+  border: 1px solid var(--mk-hairline, #e6e4df);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-black, #1f1f1d);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wsControlBtn[aria-pressed='true'] {
+  background: var(--color-black, #1f1f1d);
+  color: #fff;
+}
+
+.wsControlBtn:focus-visible {
+  outline: 2px solid #d97757;
+  outline-offset: 2px;
+}
+
+.wsPaneSwitch {
+  display: none;
+  gap: 4px;
+}
+
+@media (width < 640px) {
+  .wsControls {
+    flex-wrap: wrap;
+  }
+
+  /* Two lines reserved, so a longer caption never moves the page. */
+  .wsCaption {
+    flex-basis: 100%;
+    min-block-size: 2.9em;
+    margin: 0;
+    line-height: 1.45;
+    white-space: normal;
+  }
+
+  .wsPaneSwitch {
+    display: inline-flex;
+  }
+}
+
+.wsCursor {
+  transition: opacity 0.3s ease;
+}
+
+.wsCursor .wsClick {
+  opacity: var(--click, 0);
+  transform: scale(calc(0.5 + (1 - var(--click, 0)) * 1.4));
+}
+
+.wsCursorTag {
+  position: absolute;
+  inset-block-start: calc(var(--u) * 16);
+  inset-inline-start: calc(var(--u) * 14);
+  padding: calc(var(--u) * 2) calc(var(--u) * 7);
+  border-radius: calc(var(--u) * 6);
+  background: #2f8a6a;
+  color: #fff;
+  font-size: calc(var(--u) * 11);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---- Fill mode: the window takes its parent's height ---- */
+
+.wsFillRoot,
+.wsFill {
+  block-size: 100%;
+}
+
+.wsFill .wsWindow {
+  block-size: 100%;
+  aspect-ratio: auto;
+}
+
+/* ---- The static poster's map ---- */
+
+/* The product's label colours over the light map (pointmap/theme.ts). */
+.wsWindow .mapLabelVis {
+  fill: #111827;
+  stroke: rgb(255 255 255 / 0.92);
+}
+
+.wsWindow .mapLeaderVis {
+  color: #111827;
+}
+
+/* One set of names per window layout (WorkspacePoster): the map drawing
+   is a different size in design pixels with three panes and with two. */
+.wsWindow .mapLabelsVis[data-labels='ws-mid'] {
+  display: none;
+}
+
+@container (width < 980px) {
+  .wsWindow .mapLabelsVis[data-labels='ws-wide'] {
+    display: none;
+  }
+
+  .wsWindow .mapLabelsVis[data-labels='ws-mid'] {
+    display: inline;
+  }
+}
+
+.wsWindow .hasFocusVis path:not(.isFocusVis) {
+  opacity: 0.2;
+}
+
+.wsWindow .mapLassoLineVis {
+  fill: rgb(47 111 222 / 0.07);
+  stroke: #2f6fde;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.wsWindow .mapBadgeVis {
+  display: none;
+}
+
+/* A Pause control for a stage that has no controls row: beside the
+   track's summary on wide screens, over the window's top bar on phones. */
+.wsStagePause {
+  position: absolute;
+  inset-block-start: -50px;
+  inset-inline-end: 0;
+  z-index: 5;
+  background: rgb(255 255 255 / 0.92);
+}
+
+@media (width < 768px) {
+  .wsStagePause {
+    inset-block-start: 6px;
+    inset-inline-end: 6px;
+    min-block-size: 30px;
+    font-size: 12px;
+  }
+}
