@@ -52,8 +52,8 @@ const STEPS = [
   {
     name: 'Act',
     label: 'Scale',
-    title: 'Turn one discovery into a repeatable advantage.',
-    text: 'Carry mapped context into workflows, scheduled runs, shared journeys, and your own products through MCP, the CLI, SDK, and API.',
+    title: 'Carry the work into workflows.',
+    text: 'Take mapped evidence into node-based workflows, scheduled runs, shared journeys, and your own products through MCP, the CLI, SDK, and API.',
     points: [
       'Visual workflows and scheduled runs',
       'Shared journeys, vignettes and reusable panels',
@@ -150,22 +150,22 @@ void main() {
   float fil = pow(1.0 - abs(sin((p.x * 1.8 + p.y * 1.1 + h * 3.1) * 3.2 + uTime * 0.36 + hx * 2.0)), 6.5);
   fil *= smoothstep(0.2, 0.62, h);
 
-  vec3 deep = vec3(0.026, 0.028, 0.044);
-  vec3 cobalt = vec3(0.1, 0.2, 1.0);
-  vec3 cyan = vec3(0.32, 0.86, 1.0);
-  vec3 lime = vec3(0.74, 0.94, 0.32);
-  vec3 amber = vec3(1.0, 0.48, 0.22);
+  vec3 deep = vec3(0.02, 0.035, 0.08);
+  vec3 cobalt = vec3(0.094, 0.243, 0.98);
+  vec3 cyan = vec3(0.5, 0.76, 1.0);
+  vec3 ice = vec3(0.56, 0.7, 1.0);
+  vec3 mint = vec3(0.498, 0.624, 0.961);
 
   float mixA = smoothstep(0.28, 0.84, h + grad.x * 0.7);
   vec3 base = mix(cobalt, cyan, mixA);
-  base = mix(base, lime, smoothstep(0.55, 0.9, h - grad.y * 0.6) * 0.36);
+  base = mix(base, ice, smoothstep(0.55, 0.9, h - grad.y * 0.6) * 0.45);
   vec3 col = deep;
   col += base * caustic * 1.2;
-  col += mix(cyan, lime, smoothstep(0.15, 0.85, hx)) * fil * 0.9;
-  col += mix(cyan, cobalt, 0.4) * pow(clamp(slope * 0.85, 0.0, 1.0), 2.4) * 0.34;
+  col += mix(ice, cyan, smoothstep(0.25, 0.8, hx)) * fil * 0.85;
+  col += mix(mint, cobalt, 0.35) * pow(clamp(slope * 0.85, 0.0, 1.0), 2.4) * 0.38;
 
   float spec = pow(clamp(ridge * 1.5, 0.0, 1.0), 3.5);
-  col += mix(amber, vec3(1.0, 0.96, 0.88), 0.55) * spec * 0.72;
+  col += mix(mint, vec3(0.95, 0.98, 1.0), 0.6) * spec * 0.7;
 
   float side = smoothstep(0.0, 0.6, uv.x);
   col *= 0.52 + 0.48 * side;
@@ -434,16 +434,16 @@ export default function LiquidBand() {
       <div className="wrap lbInner">
         <div className="lbCopy">
           <p className="kEyebrow kEyebrow--light" data-reveal>
-            03 — The method
+            The method
           </p>
           <h2 className="lbTitle" id="method-title" data-reveal style={{ '--d': '80ms' } as React.CSSProperties}>
-            From raw signal
+            A new canvas
             <br />
-            to <em>shared sight.</em>
+            for <span className="lbAccent">curiosity.</span>
           </h2>
           <p className="lbLead" data-reveal style={{ '--d': '140ms' } as React.CSSProperties}>
-            Mantis is one continuous surface for knowledge: every source becomes a point, every
-            point belongs to a place, and every answer points back to the record it came from.
+            Every source becomes a point, every point belongs to a place, and every answer points
+            back to the record it came from.
           </p>
 
           <div

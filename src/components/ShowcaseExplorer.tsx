@@ -424,7 +424,7 @@ export default function ShowcaseExplorer() {
             <span className="wsCrumb">Featured spaces</span>
             <span className="wsSlash">/</span>
             <span className="wsCrumbThread"><Icon name="thread" />{space.name}<Icon name="chevron" /></span>
-            <span className="wsPill wsLoaded">295,292 records<span className="wsSep">·</span>7 live maps</span>
+            <span className="wsPill wsLoaded">295,292 records<span className="wsSep">·</span>open preview</span>
             <span className="wsPill wsSpaces"><Icon name="layers" />Spaces<span className="wsCount">7</span><Icon name="chevron" /></span>
             <span className="wsTopIcons"><Icon name="scan" /><Icon name="columns" /><Icon name="grid" /></span>
             <span className="wsAvatar" />

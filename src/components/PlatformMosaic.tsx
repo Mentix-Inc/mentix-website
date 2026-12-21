@@ -58,7 +58,7 @@ export default function PlatformMosaic() {
         </div>
         <div className="cardFoot">
           <span className="cardMono">COVID-19 PBMC · {leadSpace.points.toLocaleString('en-US')} records</span>
-          <span className="cardMono">7 live Spaces · 295,292 records</span>
+          <span className="cardMono">Public previews · 295,292 records</span>
         </div>
       </article>
 

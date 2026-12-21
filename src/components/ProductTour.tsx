@@ -14,69 +14,115 @@ const FEATURES = [
     id: 'spaces',
     index: '01',
     name: 'Spaces',
-    kind: 'Semantic maps',
-    title: 'Every corpus becomes a place you can walk through.',
-    desc: 'Turn documents, tables, media, repositories, and scientific data into a shared map. Meaning becomes geography: clusters have names, outliers stand apart, and every point is a real record.',
+    kind: 'Semantic spaces',
+    title: 'Build visual spaces from complex, multi-source data.',
+    desc: 'Turn raw documents, tables, media, repositories, and scientific data into visual spaces where structure and relationships become visible.',
     bullets: [
-      'Multi-source ingestion across files, drives, repos and datasets',
-      'Automated embedding, clustering and layout',
-      'Bags, trees, floors, lasso and path exploration',
+      'Multi-source data ingestion',
+      'Automated embedding and clustering',
+      'Interactive maps and categories',
+      'Bags, trees, and floors',
+      'Lasso and path exploration',
     ],
-    link: { label: 'See seven live maps', href: '#spaces', external: false },
+    link: {
+      label: 'Explore mapping',
+      href: 'https://docs.withmantis.com/docs/features/exploration/map.html',
+      external: true,
+    },
   },
   {
     id: 'composer',
     index: '02',
     name: 'Composer',
-    kind: 'Agents on the map',
-    title: 'An agent that reads the same map you do.',
-    desc: 'Ask in plain language. Composer searches the Space, highlights the clusters it used, compares groups, and answers with citations pinned to the records behind every claim.',
+    kind: 'Composer and agents',
+    title: 'Use Composer and MantisGPT on the map.',
+    desc: 'Selections, clusters, documents, and map context stay visible throughout the analysis. Every response links back to the records behind it.',
     bullets: [
-      'Map-grounded answers with evidence links',
-      'Narration, summaries and group comparison',
-      'Human-in-the-loop selection and reusable tools',
+      'Composer and MantisGPT',
+      'Narration and summarization',
+      'Evidence-linked responses',
+      'Reusable agent tools',
+      'Map-grounded context',
     ],
-    link: { label: 'Open Mantis', href: MANTIS_URL, external: true },
+    link: {
+      label: 'Meet the agents',
+      href: 'https://docs.withmantis.com/docs/features/agents/overview.html',
+      external: true,
+    },
+  },
+  {
+    id: 'multimodal',
+    index: '03',
+    name: 'Multimodal',
+    kind: 'Multimodal spaces',
+    title: 'Create unified spaces from every kind of material.',
+    desc: 'Bring text, PDFs, tables, images, audio, video, coordinates, molecules, and biological data into one mapped space.',
+    bullets: [
+      'Images, audio, and video',
+      'CSV and XLSX',
+      'H5AD and molecular data',
+      'GitHub and Hugging Face',
+      'Academic and web search',
+    ],
+    link: {
+      label: 'Explore multimodal spaces',
+      href: 'https://docs.withmantis.com/docs/overview/02-creating-a-space',
+      external: true,
+    },
   },
   {
     id: 'workflows',
-    index: '03',
+    index: '04',
     name: 'Workflows',
-    kind: 'Visual pipelines',
-    title: 'Turn a question into a repeatable run.',
-    desc: 'Compose node-based data workflows, connect reusable steps, and schedule them to run again. Mapped context and evidence carry through every step, so the pipeline explains itself.',
+    kind: 'Visual workflows',
+    title: 'Compose node-based data workflows.',
+    desc: 'Connect reusable steps, schedule runs, and carry mapped evidence into repeatable analysis.',
     bullets: [
-      'Node-based builder with custom Python steps',
-      'Journeys, waypoints and agent orchestration',
+      'Visual workflow builder',
+      'Custom Python steps',
+      'Journeys and waypoints',
+      'Agent orchestration',
       'Scheduled and reusable runs',
     ],
-    link: { label: 'Read the workflow docs', href: DOCS_URL, external: true },
+    link: {
+      label: 'Build a workflow',
+      href: 'https://docs.withmantis.com/docs/features/workflow/jarvis-workflow-builder',
+      external: true,
+    },
   },
   {
     id: 'models',
-    index: '04',
+    index: '05',
     name: 'Models',
-    kind: 'Bring your own models',
-    title: 'Your models. Your infrastructure. Your call.',
-    desc: 'Choose OpenAI for a fast managed start, or serve open instruct and embedding models privately with vLLM. Pick the model service per Space and keep control of your data.',
+    kind: 'Models and services',
+    title: 'Choose models per Space.',
+    desc: 'Use OpenAI for managed chat and embeddings, or serve open instruct and embedding models privately with vLLM.',
     bullets: [
       'OpenAI chat and embeddings',
-      'Private vLLM embeddings and instruct services',
-      'Model selection for every Space',
+      'Private vLLM embeddings',
+      'Private vLLM instruct services',
+      'Chat, embedding, and instruct choices',
+      'Model selection per space',
     ],
-    link: { label: 'See model options', href: DOCS_URL, external: true },
+    link: {
+      label: 'See model options',
+      href: 'https://docs.withmantis.com/docs/overview/02-creating-a-space',
+      external: true,
+    },
   },
   {
     id: 'developers',
-    index: '05',
+    index: '06',
     name: 'Developers',
-    kind: 'Built to extend',
-    title: 'Built to be extended from day one.',
-    desc: 'Mantis is more than an app. Use the MCP server, CLI, SDK, notebooks, custom panels, and developer API to put representation intelligence inside your own tools and products.',
+    kind: 'Developer tools',
+    title: 'Extend Mantis through MCP, the CLI, and the API.',
+    desc: 'Use custom panels, notebooks, and the developer API to put representation intelligence inside your own tools and products.',
     bullets: [
-      'MCP server, CLI and SDK for agents and apps',
-      'Custom panels, extensions and notebooks',
-      'Developer API and agent skills',
+      'Mantis MCP tools',
+      'CLI for Codex, Claude Code, and OpenCode',
+      'Custom panels and extensions',
+      'Interactive notebooks',
+      'Developer API',
     ],
     link: { label: 'Open developer docs', href: DEV_URL, external: true },
   },
@@ -89,7 +135,7 @@ const PROVIDERS = [
     kind: 'Managed frontier models',
     note: 'Chat, reasoning, and embeddings for teams that want the fastest path to a working map.',
     tags: ['Chat + embeddings', 'Managed infrastructure', 'Fastest start'],
-    tone: '#5b7cff',
+    tone: '#3b5bff',
   },
   {
     name: 'vLLM',
@@ -97,7 +143,7 @@ const PROVIDERS = [
     kind: 'Private model serving',
     note: 'Serve open instruct and embedding models inside your own network with vLLM.',
     tags: ['Private VPC', 'Open weights', 'Low-latency serving'],
-    tone: '#c4ef55',
+    tone: '#8fb0ff',
   },
   {
     name: 'Hugging Face',
@@ -105,15 +151,15 @@ const PROVIDERS = [
     kind: 'Open model hub',
     note: 'Load open checkpoints from the Hugging Face Hub into any Space without leaving the map.',
     tags: ['Hub checkpoints', 'Community models', 'Bring any weight'],
-    tone: '#ff9a4d',
+    tone: '#7f9ff5',
   },
 ];
 
 const WORKFLOW_NODES = [
   { kind: 'get_space_context', title: 'Read Space context', detail: 'COVID-19 PBMC', result: '59,572 records', tone: '#7fe6ff', delay: '0s' },
-  { kind: 'search', title: 'Search this map', detail: '“platelets”', result: 'Cluster in focus', tone: '#c4ef55', delay: '0.9s' },
-  { kind: 'compare', title: 'Compare groups', detail: 'Severe COVID-19 vs influenza', result: 'Comparison ready', tone: '#ff9a4d', delay: '1.8s' },
-  { kind: 'compose', title: 'Draft the briefing', detail: 'Answer with citations', result: '6 sources linked', tone: '#8ea4ff', delay: '2.7s' },
+  { kind: 'search', title: 'Search this map', detail: '“platelets”', result: 'Cluster in focus', tone: '#8fb0ff', delay: '0.9s' },
+  { kind: 'compare', title: 'Compare groups', detail: 'Severe COVID-19 vs influenza', result: 'Comparison ready', tone: '#7f9ff5', delay: '1.8s' },
+  { kind: 'compose', title: 'Draft the briefing', detail: 'Answer with citations', result: '6 sources linked', tone: '#3b5bff', delay: '2.7s' },
 ];
 
 const DEV_LINES = [
@@ -341,6 +387,61 @@ function ModelsVisual() {
   );
 }
 
+const MODALITIES = [
+  { label: 'Images, audio, video', meta: 'Media', src: '/media/meadow.jpg' },
+  { label: 'H5AD and molecular data', meta: 'Scientific', src: '/media/single-cell.webp' },
+  { label: 'CSV and XLSX', meta: 'Tables', src: '/media/finance.webp' },
+];
+
+function MultimodalVisual() {
+  return (
+    <div className="tv tvMulti">
+      <div className="tvBar">
+        <img src="/brand/mantis-mark.png" alt="" width={22} height={22} />
+        <span className="tvCrumb">Spaces /</span>
+        <strong>ImageNet · Multimodal</strong>
+        <span className="tvBarPill">5 source types</span>
+        <span className="tvBarTools" aria-hidden="true">
+          <i>Image</i>
+          <i>Map</i>
+          <i>Inspector</i>
+        </span>
+      </div>
+      <div className="tvMultiBody">
+        <figure className="tvMultiShot">
+          <img
+            src="/media/multimodal-space.jpg"
+            alt="Mantis multimodal Space with image preview, map and inspector panels"
+            loading="lazy"
+          />
+          <figcaption>
+            <i aria-hidden="true" />
+            Live image preview · 2D map · Inspector
+          </figcaption>
+        </figure>
+        <div className="tvMultiSide">
+          <p className="tvMiniLabel">One space, every modality</p>
+          <ul className="tvMultiList">
+            {MODALITIES.map((m) => (
+              <li key={m.label}>
+                <img src={m.src} alt="" loading="lazy" />
+                <span>
+                  <strong>{m.label}</strong>
+                  <em>{m.meta}</em>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="tvMultiSearch">
+            <span>GitHub, Hugging Face, academic and web search</span>
+            <b>Bring any source into the same map</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DevelopersVisual() {
   return (
     <div className="tv tvDev">
@@ -497,6 +598,7 @@ export default function ProductTour() {
               <WorkspaceDemo />
             </div>
           ) : null}
+          {feature.id === 'multimodal' ? <MultimodalVisual /> : null}
           {feature.id === 'workflows' ? <WorkflowsVisual /> : null}
           {feature.id === 'models' ? <ModelsVisual /> : null}
           {feature.id === 'developers' ? <DevelopersVisual /> : null}

@@ -3,12 +3,22 @@ import { useEffect, useState } from 'react';
 const MANTIS_URL = 'https://mantis.csail.mit.edu/';
 
 const LINKS = [
+  { href: '#thesis', label: 'Thesis', id: 'thesis' },
   { href: '#platform', label: 'Platform', id: 'platform' },
+  { href: '#mantis', label: 'Mantis', id: 'mantis' },
   { href: '#spaces', label: 'Live maps', id: 'spaces' },
   { href: '#services', label: 'Services', id: 'services' },
   { href: '#partners', label: 'Partners', id: 'partners' },
-  { href: '#research', label: 'Research', id: 'research' },
-  { href: '#careers', label: 'Careers', id: 'careers' },
+  { href: '#research', label: 'Origin', id: 'research' },
+];
+
+const DOTS = [
+  { href: '#top', label: 'Top', id: 'top' },
+  ...LINKS.slice(0, 5),
+  { href: '#engage', label: 'How we work', id: 'engage' },
+  { href: '#stack', label: 'Stack builder', id: 'stack' },
+  ...LINKS.slice(5),
+  { href: '#contact', label: 'Contact', id: 'contact' },
 ];
 
 type Theme = 'light' | 'dark';
@@ -34,6 +44,7 @@ export default function SiteHeader() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const [dotActive, setDotActive] = useState('top');
   const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
@@ -51,7 +62,7 @@ export default function SiteHeader() {
       // Storage can be blocked; the toggle still works for this page view.
     }
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) meta.content = next === 'dark' ? '#0d0d0f' : '#f4f1e8';
+    if (meta) meta.content = next === 'dark' ? '#060a18' : '#f4f6fb';
   };
 
   useEffect(() => {
@@ -65,14 +76,19 @@ export default function SiteHeader() {
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
-    const sections = LINKS.map((l) => document.getElementById(l.id)).filter(
+    const ids = DOTS.map((l) => l.id);
+    const sections = ids.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => Boolean(el),
     );
     if (!sections.length) return;
+    const known = new Set(LINKS.map((l) => l.id));
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) {
+            setDotActive(entry.target.id);
+            setActive(known.has(entry.target.id) ? entry.target.id : '');
+          }
         }
       },
       { rootMargin: '-42% 0px -52% 0px', threshold: 0 },
@@ -99,11 +115,10 @@ export default function SiteHeader() {
     <>
       <header className={`mh${solid ? ' is-solid' : ''}${open ? ' is-open' : ''}`}>
         <div className="mhBar">
-          <a className="mhBrand" href="#top" aria-label="Mantis by Mentix — home" onClick={() => setOpen(false)}>
+          <a className="mhBrand" href="#top" aria-label="Mentix — home" onClick={() => setOpen(false)}>
             <img className="mhMark mhMarkPaper" src="/brand/mantis-mark-light.png" alt="" width={30} height={30} />
             <img className="mhMark mhMarkInk" src="/brand/mantis-mark.png" alt="" width={30} height={30} />
-            <span className="mhWord">Mantis</span>
-            <span className="mhBy">by Mentix</span>
+            <span className="mhWord">Mentix</span>
           </a>
 
           <nav className="mhNav" aria-label="Primary">
@@ -148,6 +163,19 @@ export default function SiteHeader() {
           </div>
         </div>
       </header>
+
+      <nav className="mhDots" aria-label="Section progress">
+        {DOTS.map((d) => (
+          <a
+            key={d.href}
+            href={d.href}
+            className={`mhDot${dotActive === d.id ? ' is-active' : ''}`}
+            aria-label={d.label}
+            title={d.label}
+            aria-current={dotActive === d.id ? 'location' : undefined}
+          />
+        ))}
+      </nav>
 
       <div id="mobile-menu" className={`mhMobile${open ? ' is-open' : ''}`} aria-hidden={!open}>
         <div className="mhMobileInner">

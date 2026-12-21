@@ -2,12 +2,15 @@
 import '../styles/global.css';
 import '../styles/v5.css';
 import '../styles/site.css';
+import '../styles/brand.css';
 import SiteHeader from '../components/SiteHeader';
 import CosmosHero from '../components/CosmosHero';
 import LiquidBand from '../components/LiquidBand';
 import ProductTour from '../components/ProductTour';
 import ShowcaseExplorer from '../components/ShowcaseExplorer';
 import Services from '../components/Services';
+import WaysToWork from '../components/WaysToWork';
+import ModularBuilder from '../components/ModularBuilder';
 import CopyEmail from '../components/CopyEmail';
 
 const email = 'hello@mentix.ai';
@@ -15,80 +18,74 @@ const MANTIS_URL = 'https://mantis.csail.mit.edu/';
 const DOCS_URL = 'https://mantis.csail.mit.edu/docs/';
 const DEV_URL = 'https://mantis.csail.mit.edu/developer/';
 const RESEARCH_URL = 'https://mantis.csail.mit.edu/research';
+const PLAYLIST_URL =
+  'https://www.youtube.com/playlist?list=PLypiXJdtIca6EgTO3WvWMfpm-16BwAZvP';
+const MIT_LINE =
+  'Mantis is our licensed technology, developed at the Kellis Lab at MIT CSAIL. Mentix Inc. is an independent company.';
 
 const tickerItems = [
-  'Semantic spaces',
-  'Composer agents',
-  'Visual workflows',
+  'Representation intelligence',
+  'Shared maps',
   'Evidence-linked answers',
-  'Private models',
-  'MCP + CLI',
-  'Google Workspace',
-  'Microsoft 365',
+  'Multimodal data',
+  'Agents grounded in context',
+  'Google Workspace + Microsoft 365',
+  'Licensed technology from the Kellis Lab at MIT CSAIL',
+];
+
+const stack = [
+  { name: 'Mantis', note: 'Shared maps and agents', href: '#mantis', icon: 'mantis' },
+  { name: 'Mantis API', note: 'Spaces, search, and moderation', href: '#platform', icon: 'api' },
+  { name: 'MCP + CLI', note: 'Agents and developer tools', href: '#platform', icon: 'plug' },
+  { name: 'Workspace connectors', note: 'Google Workspace, Microsoft 365', href: '#partners', icon: 'connectors' },
+  { name: 'Enterprise', note: 'Private deployment and support', href: '#services', icon: 'shield' },
 ];
 
 const thesisTokens = [
-  ['Most', ''],
-  ['enterprise', ''],
+  ['When', ''],
   ['knowledge', ''],
-  ['is', ''],
-  ['not', ''],
-  ['missing.', ''],
-  ['It', ''],
-  ['is', ''],
-  ['scattered', 'wS'],
-  ['across', ''],
-  ['files,', ''],
-  ['tools,', ''],
-  ['and', ''],
-  ['formats', ''],
-  ['that', ''],
-  ['never', ''],
-  ['show', ''],
-  ['their', ''],
-  ['relationships.', ''],
-  ['Mentix', ''],
-  ['turns', ''],
-  ['that', ''],
-  ['material', ''],
-  ['into', ''],
-  ['shared,', 'wS'],
-  ['navigable', 'wS'],
-  ['maps', ''],
-  ['—', ''],
-  ['so', ''],
+  ['becomes', ''],
+  ['a', ''],
+  ['map,', 'wS'],
   ['people', ''],
+  ['stop', ''],
+  ['searching', ''],
   ['and', ''],
+  ['start', 'wS'],
+  ['seeing.', 'wS'],
+  ['Teams', ''],
+  ['ask', ''],
+  ['better', ''],
+  ['questions.', ''],
   ['AI', ''],
-  ['can', ''],
-  ['see', 'wS'],
-  ['the', 'wS'],
-  ['whole', 'wS'],
-  ['landscape', 'wS'],
-  ['and', ''],
-  ['reason', ''],
-  ['from', ''],
-  ['evidence.', ''],
+  ['agents', ''],
+  ['answer', ''],
+  ['with', 'wS'],
+  ['evidence.', 'wS'],
+  ['And', ''],
+  ['the', ''],
+  ['organization', ''],
+  ['keeps', ''],
+  ['what', ''],
+  ['it', ''],
+  ['learns.', ''],
 ].map(([t, c]) => ({ t, c }));
 
 const principles = [
   {
     n: '01',
-    tone: 'blue',
     title: 'Representation, not retrieval.',
-    text: 'Documents, data, and media become one space where similarity, structure, and context are visible at a glance.',
+    text: 'We turn documents, data, and media into spaces where similarity, structure, and context are visible at a glance.',
   },
   {
     n: '02',
-    tone: 'lime',
     title: 'Evidence stays attached.',
     text: 'Every point is a record. Every cluster and answer links back to its source, so people can check the work.',
   },
   {
     n: '03',
-    tone: 'amber',
     title: 'Built for your stack.',
-    text: 'Google Workspace, Microsoft 365, OpenAI, private vLLM, MCP, CLI, and SDK — adopted without locking data in a black box.',
+    text: 'Start with Google Workspace and Microsoft 365. Add models, workflows, and agents without locking your data in a black box.',
   },
 ];
 
@@ -105,6 +102,21 @@ const sources = [
   { name: 'Open Library', src: '/media/sources/open-library-seeklogo.svg' },
   { name: 'Reddit', src: '/media/sources/reddit-seeklogo.svg' },
   { name: 'Artic', src: '/media/sources/artic.png' },
+];
+
+const mantisPoints = [
+  { title: 'Ask in plain language', text: 'No query language. Start from a question, a file, or a selection on the map.' },
+  { title: 'See the evidence', text: 'Answers point to clusters and records, so you can check the work in one click.' },
+  { title: 'Keep humans at the wheel', text: 'Teams explore, challenge the model, and decide what deserves attention next.' },
+];
+
+const mantisTags = [
+  'Live maps',
+  'Composer + agents',
+  'Narration & summaries',
+  'Evidence-linked answers',
+  'Reusable workflows',
+  'Models you choose',
 ];
 
 const modelLogos = [
@@ -201,7 +213,7 @@ const structuredData = {
   url: 'https://mentix.ai/',
   description:
     'Mentix builds representation intelligence: shared maps of documents, data, and media where people and AI reason together, with every conclusion tied to its evidence.',
-  brand: { '@type': 'Brand', name: 'Mantis' },
+  brand: { '@type': 'Brand', name: 'Mentix' },
   email,
   address: {
     '@type': 'PostalAddress',
@@ -231,22 +243,22 @@ const structuredData = {
     <title>Mentix — Representation intelligence for the enterprise</title>
     <meta
       name="description"
-      content="Mentix builds representation intelligence. We turn documents, data, and media into living maps where people and AI reason together — every conclusion tied to its evidence."
+      content="Mentix builds representation intelligence. We turn documents, data, and media into shared maps where people and AI reason together — every conclusion tied to its evidence."
     />
-    <meta name="theme-color" content="#f4f1e8" />
+    <meta name="theme-color" content="#f4f6fb" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Mentix" />
     <meta property="og:title" content="Mentix — Representation intelligence for the enterprise" />
     <meta
       property="og:description"
-      content="Living maps of documents, data, and media where people and AI reason together — every answer tied to its evidence."
+      content="Shared maps of documents, data, and media where people and AI reason together — every conclusion tied to its evidence."
     />
     <meta property="og:url" content="https://mentix.ai/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
-    <link rel="preload" href="/fonts/MantisSans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/HankenGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/MantisMono.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
@@ -272,53 +284,110 @@ const structuredData = {
         </div>
       </div>
 
-      <!-- 01 Manifesto -->
-      <section class="section sPaper manifesto" id="manifesto" aria-labelledby="manifesto-title">
+      <!-- The Mentix stack -->
+      <div class="stackStrip" aria-label="The Mentix stack">
+        <div class="wrap stackInner">
+          <div class="stackLabel">
+            <span class="kEyebrow">The Mentix stack</span>
+          </div>
+          {stack.map((item) => (
+            <a class="stackCell" href={item.href} key={item.name}>
+              <span class="stackIcon" aria-hidden="true">
+                {item.icon === 'mantis' && (
+                  <img class="stackLogo" src="/brand/mantis-mark.png" alt="" width={28} height={28} />
+                )}
+                {item.icon === 'api' && (
+                  <svg viewBox="0 0 24 24"><path d="M9 5 4 12l5 7M15 5l5 7-5 7" /></svg>
+                )}
+                {item.icon === 'plug' && (
+                  <svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0V8ZM12 17v4" /></svg>
+                )}
+                {item.icon === 'connectors' && (
+                  <span class="stackLogos">
+                    <img src="/brand/google-logo.svg" alt="" width={16} height={16} />
+                    <svg viewBox="0 0 24 24" class="msLogo">
+                      <rect x="2" y="2" width="9" height="9" fill="#f25022" />
+                      <rect x="13" y="2" width="9" height="9" fill="#7fba00" />
+                      <rect x="2" y="13" width="9" height="9" fill="#00a4ef" />
+                      <rect x="13" y="13" width="9" height="9" fill="#ffb900" />
+                    </svg>
+                  </span>
+                )}
+                {item.icon === 'shield' && (
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z" />
+                    <path d="m9 12 2.2 2.2L15.5 10" />
+                  </svg>
+                )}
+              </span>
+              <span class="stackText">
+                <strong>{item.name}</strong>
+                <small>{item.note}</small>
+              </span>
+              <span class="stackArrow" aria-hidden="true">›</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- 01 Thesis -->
+      <section class="section thesis" id="thesis" aria-labelledby="thesis-title">
         <div class="wrap">
-          <div class="maniTop" data-reveal>
+          <div class="secHead" data-reveal>
             <p class="kEyebrow">01 — Thesis</p>
-            <p class="maniMeta">Mentix Inc. · Cambridge, Massachusetts</p>
+            <div class="secHeadRow">
+              <h2 class="secTitle" id="thesis-title">A new canvas for what your organization knows.</h2>
+              <a class="pillBtn" href="#platform">
+                Explore the platform <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="secRule" aria-hidden="true"></div>
+            <p class="secLede">
+              Most enterprise knowledge sits in separate files, tools, and formats. The relationships
+              between them stay hidden. Mentix turns that material into shared, navigable maps so
+              people and AI can reason over it together.
+            </p>
           </div>
 
-          <h2 class="maniStatement" id="manifesto-title" data-words>
-            {thesisTokens.map(({ t, c }, i) => (
-              <span class={`w${c ? ` ${c}` : ''}`} key={i}>
-                {t}{' '}
-              </span>
-            ))}
-          </h2>
-
-          <div class="maniStats" data-reveal>
-            <div class="maniStat">
-              <span class="maniNum" data-count="295292">295,292</span>
-              <span class="maniLabel">Public records across the seven featured maps</span>
-            </div>
-            <div class="maniStat">
-              <span class="maniNum" data-count="7">7</span>
-              <span class="maniLabel">Live public Spaces on the Mantis home page</span>
-            </div>
-            <div class="maniStat">
-              <span class="maniNum" data-count="4">4</span>
-              <span class="maniLabel">Domains on display: life sciences, chemistry, math, finance</span>
-            </div>
-            <div class="maniStat maniStat--origin">
-              <span class="maniOrigin">MIT CSAIL</span>
-              <span class="maniLabel">
-                Licensed technology from the Kellis Lab at MIT CSAIL. Mentix Inc. is an independent company.
-              </span>
-            </div>
-          </div>
-
-          <div class="principles">
-            {principles.map((p, i) => (
-              <article class="principle" key={p.n} data-reveal style={`--d: ${i * 90}ms`}>
-                <span class={`principleOrb principleOrb--${p.tone}`} aria-hidden="true">
-                  {p.n}
+          <div class="thesisGrid">
+            <p class="thesisWords" data-words>
+              {thesisTokens.map(({ t, c }, i) => (
+                <span class={`w${c ? ` ${c}` : ''}`} key={i}>
+                  {t}{' '}
                 </span>
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </article>
-            ))}
+              ))}
+            </p>
+
+            <ol class="principles" data-reveal>
+              {principles.map((p) => (
+                <li class="principle" key={p.n}>
+                  <span class="principleNum">{p.n}</span>
+                  <div>
+                    <h3>{p.title}</h3>
+                    <p>{p.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div class="statsRow" data-reveal>
+            <div class="stat">
+              <span class="statNum" data-count="1">1</span>
+              <span class="statLabel">Shared map per team<br />documents, data, and media together</span>
+            </div>
+            <div class="stat">
+              <span class="statNum" data-count="295292">295,292</span>
+              <span class="statLabel">Records mapped in<br />live public previews</span>
+            </div>
+            <div class="stat">
+              <span class="statNum" data-count="0">0</span>
+              <span class="statLabel">Retrieval silos<br />one context for people and AI</span>
+            </div>
+            <div class="stat statText">
+              <span class="statTag">MIT CSAIL</span>
+              <span class="statLabel">{MIT_LINE}</span>
+            </div>
           </div>
         </div>
 
@@ -342,48 +411,23 @@ const structuredData = {
         </div>
       </section>
 
-      <!-- 02 Platform -->
-      <section class="section sPaper product" id="platform" aria-labelledby="platform-title">
-        <div class="wrap">
-          <div class="secHeadX" data-reveal>
-            <div>
-              <p class="kEyebrow">02 — The platform</p>
-              <h2 class="secTitle" id="platform-title">
-                One canvas for <em>everything</em> you know.
-              </h2>
-            </div>
-            <p class="secLede">
-              Spaces, agents, workflows, models, and developer tools share one surface. Start with a
-              map, ask it questions, automate the repeatable parts, and extend it into your own stack.
-            </p>
-          </div>
-          <ProductTour client:visible />
-        </div>
-      </section>
-
-      <!-- 03 Method (liquid) -->
-      <LiquidBand client:visible />
-
-      <!-- 04 Live maps -->
-      <section class="section sPaper2 spaces" id="spaces" aria-labelledby="spaces-title">
+      <!-- 02 Featured spaces -->
+      <section class="section showcase spaces sPaper2" id="spaces" aria-labelledby="spaces-title">
         <div class="wrapWide">
-          <div class="secHeadX" data-reveal>
-            <div>
-              <p class="kEyebrow">04 — Live maps</p>
-              <h2 class="secTitle" id="spaces-title">
-                Seven live maps. <em>Zero mockups.</em>
-              </h2>
-            </div>
-            <div class="secLedeGroup">
-              <p class="secLede">
-                These are the Spaces featured on the Mantis home page, with their public previews.
-                Every point is a real record, every cluster has a name, and every map lists its
-                source. Pick one and look at the data.
-              </p>
-              <a class="mxBtn mxBtn--ink" href={MANTIS_URL} target="_blank" rel="noopener noreferrer">
+          <div class="secHead" data-reveal>
+            <p class="kEyebrow">02 — Live previews</p>
+            <div class="secHeadRow">
+              <h2 class="secTitle" id="spaces-title">Open a map. See the work.</h2>
+              <a class="pillBtn" href={MANTIS_URL} target="_blank" rel="noopener noreferrer">
                 Open Mantis <span aria-hidden="true">↗</span>
               </a>
             </div>
+            <div class="secRule" aria-hidden="true"></div>
+            <p class="secLede">
+              Open a live preview and look inside the work. Every point is a real record, every
+              cluster has a name, and every source is listed. This is the same ground your people
+              and agents work from in Mantis.
+            </p>
           </div>
 
           <div class="spacesFrame" data-reveal>
@@ -392,39 +436,166 @@ const structuredData = {
 
           <div class="spacesMeta" data-reveal>
             <div>
-              <strong>7</strong>
-              <span>Featured Spaces</span>
+              <strong>Live</strong>
+              <span>Interactive previews</span>
             </div>
             <div>
               <strong>295,292</strong>
-              <span>Public records</span>
+              <span>Mapped records</span>
             </div>
             <div>
-              <strong>4</strong>
-              <span>Domains: life sciences, chemistry, math, finance</span>
+              <strong>Evidence</strong>
+              <span>Every point tied to its source</span>
             </div>
             <div>
-              <strong>Live preview</strong>
-              <span>Real points, cluster names, and sources</span>
+              <strong>Open</strong>
+              <span>Pick a map and inspect the data</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 05 Services -->
+      <!-- 03 Platform -->
+      <section class="section sPaper product" id="platform" aria-labelledby="platform-title">
+        <div class="wrap">
+          <div class="secHead" data-reveal>
+            <p class="kEyebrow">03 — Platform</p>
+            <div class="secHeadRow">
+              <h2 class="secTitle" id="platform-title">One platform for maps, agents, and evidence.</h2>
+              <a class="pillBtn" href="#contact">Talk to us <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="secRule" aria-hidden="true"></div>
+            <p class="secLede">
+              Spaces are only the start. Mentix products help teams build maps from their own material,
+              ask questions grounded in those maps, and keep every answer tied to the record it came
+              from.
+            </p>
+          </div>
+          <ProductTour client:visible />
+        </div>
+      </section>
+
+      <!-- Method (liquid band) -->
+      <LiquidBand client:visible />
+
+      <!-- 04 Flagship product -->
+      <section class="section sDark mantis" id="mantis" aria-labelledby="mantis-title">
+        <div class="wrap">
+          <div class="secHead secHeadDark" data-reveal>
+            <p class="kEyebrow kEyebrow--light">04 — Flagship product</p>
+            <div class="secHeadRow">
+              <h2 class="secTitle" id="mantis-title">Meet Mantis.</h2>
+              <a class="pillBtn pillLight" href={MANTIS_URL} target="_blank" rel="noopener noreferrer">
+                Open Mantis <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="secRule" aria-hidden="true"></div>
+            <p class="secLede">
+              Mantis is our flagship product. It turns an organization's documents, data, and media
+              into one shared map, with AI agents that work in the same space. Ask a question. See
+              the cluster. Check the evidence.
+            </p>
+          </div>
+
+          <div class="mantisIntroGrid">
+            <div class="mantisCopy" data-reveal>
+              <p class="eyebrow eyebrowLight">Mantis workspace</p>
+              <h3 class="mantisHeadline">
+                Ask.
+                <br />
+                Locate.
+                <br />
+                Ground.
+              </h3>
+              <p class="mantisLead">
+                Composer, Mantis&rsquo;s agent, reads the map alongside your team. It searches,
+                highlights, and explains — with every answer tied to the records behind it.
+              </p>
+              <div class="mantisActions">
+                <a class="mxBtn mxBtn--ivory" href={MANTIS_URL} target="_blank" rel="noopener noreferrer">
+                  Open Mantis <span aria-hidden="true">↗</span>
+                </a>
+                <a class="mxBtn mxBtn--glass" href={DOCS_URL} target="_blank" rel="noopener noreferrer">
+                  Read the docs <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <ul class="mantisList" data-reveal>
+              {mantisPoints.map((p, i) => (
+                <li key={p.title}>
+                  <span class={`mantisBullet${i === 1 ? ' is-lime' : ''}`} aria-hidden="true" />
+                  <div>
+                    <strong>{p.title}</strong>
+                    <span>{p.text}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mantisShowcase">
+            <figure class="mantisShot mantisShot--main" data-reveal>
+              <div class="mantisShotBar">
+                <span class="mantisShotDots" aria-hidden="true"><i /><i /><i /></span>
+                <img src="/brand/mantis-mark.png" alt="" width={18} height={18} />
+                <span class="mantisShotTitle">Ed X Videos</span>
+                <span class="mantisShotTab">Map · Inspector</span>
+              </div>
+              <div class="mantisShotClip" data-parallax>
+                <img
+                  src="/media/agent-inspector.jpg"
+                  alt="Mantis workspace showing a map, cluster labels, and an inspector panel with linked evidence"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <span>01 / Composer</span>
+                Ask a question. See the cluster. Check the evidence.
+              </figcaption>
+            </figure>
+
+            <figure class="mantisShot mantisShot--float" data-reveal style="--d: 140ms">
+              <div class="mantisShotBar">
+                <span class="mantisShotDots" aria-hidden="true"><i /><i /><i /></span>
+                <img src="/brand/mantis-mark.png" alt="" width={18} height={18} />
+                <span class="mantisShotTitle">Image Net Full Data Demo</span>
+              </div>
+              <div class="mantisShotClip" data-parallax="0.6">
+                <img
+                  src="/media/multimodal-space.jpg"
+                  alt="Mantis multimodal Space with an image preview, a map, and an inspector panel"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <span>02 / Multimodal</span>
+                Images, text, and records on one map.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="tagRow tagRowDark" data-reveal>
+            {mantisTags.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
       <section class="section sDark svcSection" id="services" aria-labelledby="services-title">
         <div class="wrap">
-          <div class="secHeadX secHeadX--dark" data-reveal>
-            <div>
-              <p class="kEyebrow kEyebrow--light">05 — Services</p>
-              <h2 class="secTitle" id="services-title">
-                From first map to <em>full deployment.</em>
-              </h2>
+          <div class="secHead secHeadDark" data-reveal>
+            <p class="kEyebrow kEyebrow--light">Services</p>
+            <div class="secHeadRow">
+              <h2 class="secTitle" id="services-title">From first map to full deployment.</h2>
+              <a class="pillBtn pillLight" href="#contact">Scope a project <span aria-hidden="true">↗</span></a>
             </div>
+            <div class="secRule" aria-hidden="true"></div>
             <p class="secLede">
-              We work alongside your team, not at arm's length. Bring one high-value corpus or one
-              hard question. We map it with you, prove the value on real work, and help you scale it
-              inside your stack.
+              Mentix works with your team on one high-value corpus or one hard question. We build the
+              first map with you, prove it on real work, and help you deploy it inside your stack.
             </p>
           </div>
 
@@ -453,20 +624,62 @@ const structuredData = {
         </div>
       </section>
 
-      <!-- 06 Partners -->
+      <!-- How we work with you -->
+      <section class="section engage" id="engage" aria-labelledby="engage-title">
+        <div class="wrap">
+          <div class="secHead" data-reveal>
+            <p class="kEyebrow">How we work with you</p>
+            <div class="secHeadRow">
+              <h2 class="secTitle" id="engage-title">From hard question to running system.</h2>
+              <a class="pillBtn" href="#contact">Scope a solution <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="secRule" aria-hidden="true"></div>
+            <p class="secLede">
+              We build with your team, deploy where your data lives, and prove the work on real
+              questions. Choose how much of the stack we run.
+            </p>
+          </div>
+
+          <WaysToWork client:visible />
+        </div>
+      </section>
+
+      <!-- Modular stack builder -->
+      <section class="section modular" id="stack" aria-labelledby="modular-title">
+        <div class="wrap">
+          <div class="secHead" data-reveal>
+            <p class="kEyebrow kEyebrow--light">Modular by design</p>
+            <div class="secHeadRow">
+              <h2 class="secTitle" id="modular-title">Start with the pieces. End with one map.</h2>
+              <a class="pillBtn pillLight" href="#contact">Design your stack <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="secRule" aria-hidden="true"></div>
+            <p class="secLede">
+              Your documents, data, and media already exist as separate pieces. Drag them, drop them,
+              and watch them connect into one shared map your people and agents can use.
+            </p>
+          </div>
+
+          <ModularBuilder client:visible />
+        </div>
+      </section>
+
+      <!-- Partners -->
       <section class="section sPaper partners" id="partners" aria-labelledby="partners-title">
         <div class="wrap">
-          <div class="secHeadX" data-reveal>
-            <div>
-              <p class="kEyebrow">06 — Partners &amp; ecosystem</p>
-              <h2 class="secTitle" id="partners-title">
-                One map. <em>Every source.</em> Your stack.
-              </h2>
+          <div class="secHead" data-reveal>
+            <p class="kEyebrow">Partners &amp; ecosystem</p>
+            <div class="secHeadRow">
+              <h2 class="secTitle" id="partners-title">Built for the tools you already use.</h2>
+              <a class="pillBtn" href="mailto:hello@mentix.ai?subject=Partnership%20with%20Mentix">
+                Talk to partnerships <span aria-hidden="true">↗</span>
+              </a>
             </div>
+            <div class="secRule" aria-hidden="true"></div>
             <p class="secLede">
-              Mantis is built to sit inside the tools your teams already use and the models you
-              already trust. We also build with partners who want to bring representation
-              intelligence to their own products and clients.
+              Mantis runs with the models, workspaces, and data sources your teams already have.
+              Mentix also works with technology, delivery, and research partners who want to bring
+              representation intelligence to their own products and clients.
             </p>
           </div>
 
@@ -517,118 +730,61 @@ const structuredData = {
         </div>
       </section>
 
-      <!-- 07 Careers -->
-      <section class="section sCobalt careers" id="careers" aria-labelledby="careers-title">
+      <!-- 05 Research -->
+      <section class="section research" id="research" aria-labelledby="research-title">
         <div class="wrap">
-          <div class="careersTop">
-            <div data-reveal>
-              <p class="kEyebrow kEyebrow--light">07 — Careers</p>
-              <h2 class="careersTitle" id="careers-title">
-                Build what <em>thinking</em> looks like.
-              </h2>
+          <div class="secHead" data-reveal>
+            <p class="kEyebrow">05 — Origin</p>
+            <div class="secHeadRow">
+              <h2 class="secTitle" id="research-title">From the lab to the enterprise.</h2>
+              <a class="pillBtn" href="#mantis">Meet Mantis <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="careersIntro" data-reveal style="--d: 90ms">
-              <p>
-                We are a small, senior team turning research-grade representation learning into
-                products enterprises rely on. If you like hard systems, beautiful interfaces, and
-                problems without a playbook, you will fit here.
-              </p>
-              <a
-                class="mxBtn mxBtn--ivory"
-                href="mailto:hello@mentix.ai?subject=Careers%20at%20Mentix"
-              >
-                Introduce yourself <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="careersGrid">
-            <ul class="roleList" data-reveal>
-              {roles.map((r) => (
-                <li key={r.n}>
-                  <a
-                    class="roleRow"
-                    href={`mailto:hello@mentix.ai?subject=${encodeURIComponent(`Careers — ${r.title}`)}`}
-                  >
-                    <span class="roleNum">{r.n}</span>
-                    <span class="roleMain">
-                      <strong>{r.title}</strong>
-                      <small>{r.tags}</small>
-                    </span>
-                    <span class="roleLoc">{r.loc}</span>
-                    <span class="roleArrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <aside class="careersAside" data-reveal style="--d: 120ms">
-              <p class="careersStatement">
-                Small team. Senior craft. <em>Research-grade rigor.</em>
-              </p>
-              <div class="careersValues">
-                <span>Taste matters</span>
-                <span>Own the whole problem</span>
-                <span>Show the evidence</span>
-              </div>
-              <p class="careersNoRole">
-                Don’t see your track? Write to{' '}
-                <a href={`mailto:${email}`}>{email}</a>.
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- 08 Research -->
-      <section class="section sPaper research" id="research" aria-labelledby="research-title">
-        <div class="wrap">
-          <div class="secHeadX" data-reveal>
-            <div>
-              <p class="kEyebrow">08 — Research origin</p>
-              <h2 class="secTitle" id="research-title">
-                From the Kellis Lab at MIT&nbsp;CSAIL <em>to the enterprise.</em>
-              </h2>
-            </div>
-            <div class="researchHeadRight">
-              <p class="researchMit">
-                Mantis is our licensed technology, developed at the Kellis Lab at MIT CSAIL. Mentix
-                Inc. is an independent company.
-              </p>
-              <img
-                class="researchCsail"
-                src="/brand/csail-horizontal-color.svg"
-                alt="MIT CSAIL"
-                loading="lazy"
-              />
-            </div>
+            <div class="secRule" aria-hidden="true"></div>
+            <p class="secLede">{MIT_LINE}</p>
           </div>
 
           <div class="researchGrid">
-            <div class="researchStory" data-reveal>
-              <p class="researchPull">
-                A map turns abstract data into a place people can <em>reason about.</em>
+            <div class="researchCopy" data-reveal>
+              <p class="kEyebrow">Licensed technology</p>
+              <h3 class="researchTitle">Developed at the Kellis Lab at MIT CSAIL.</h3>
+              <p class="researchText">
+                Mantis began at the Kellis Lab. Mentix Inc. holds the commercial
+                license and develops the product independently.
               </p>
               <p class="researchText">
-                Mantis began as research software in the Kellis Lab at MIT CSAIL, growing out of work
-                in representation learning, computational biology, and visual cartography.
+                The lab&rsquo;s work on representation learning, biological data, and visual
+                cartography shaped the method behind Mantis: learn one representation across thousands
+                of dimensions, reveal structure no single query can see, and trace every finding to
+                its evidence.
               </p>
-              <p class="researchText">
-                The lab’s research turns high-dimensional data into structures people can interpret.
-                That idea shapes every part of Mantis: learn one representation, reveal structure no
-                single query can find, and keep every finding tied to its evidence.
-              </p>
+              <div class="researchLinks">
+                <a class="pillBtn pillSmall" href="https://www.csail.mit.edu/" target="_blank" rel="noopener noreferrer">
+                  MIT CSAIL <span aria-hidden="true">↗</span>
+                </a>
+                <a class="pillBtn pillSmall" href={RESEARCH_URL} target="_blank" rel="noopener noreferrer">
+                  Mantis research <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
 
-              <dl class="researchFacts">
+            <aside class="originCard" data-reveal aria-label="Origin and license" style="--d: 110ms">
+              <div class="originHead">
+                <p class="kEyebrow">Origin</p>
+                <img
+                  class="originLogo"
+                  src="/brand/csail-horizontal-color.svg"
+                  alt="MIT CSAIL"
+                  loading="lazy"
+                />
+              </div>
+              <dl class="originFacts">
                 <div>
                   <dt>Lab</dt>
                   <dd>Kellis Lab at MIT CSAIL, led by Professor Manolis Kellis</dd>
                 </div>
                 <div>
                   <dt>Fields</dt>
-                  <dd>Representation learning · Computational biology · Visual cartography</dd>
+                  <dd>Representation learning, computational biology, visual cartography</dd>
                 </div>
                 <div>
                   <dt>Programs</dt>
@@ -636,82 +792,80 @@ const structuredData = {
                 </div>
                 <div>
                   <dt>License</dt>
-                  <dd>Commercial license held by Mentix Inc.; Mentix is independent of MIT.</dd>
+                  <dd>Commercial license held by Mentix Inc.; independent of MIT.</dd>
                 </div>
               </dl>
+              <a class="originLink" href="https://compbio.csail.mit.edu/" target="_blank" rel="noopener noreferrer">
+                Kellis Lab at MIT CSAIL <span aria-hidden="true">↗</span>
+              </a>
+            </aside>
+          </div>
 
-              <div class="researchLinks">
-                <a class="mxBtn mxBtn--ink" href="https://www.csail.mit.edu/" target="_blank" rel="noopener noreferrer">
-                  MIT CSAIL <span aria-hidden="true">↗</span>
-                </a>
-                <a class="mxBtn mxBtn--ghostInk" href={RESEARCH_URL} target="_blank" rel="noopener noreferrer">
-                  Mantis research <span aria-hidden="true">↗</span>
-                </a>
-              </div>
+          <div class="fieldHead" data-reveal>
+            <div>
+              <p class="kEyebrow">Field notes</p>
+              <h3>Mantis in the field.</h3>
             </div>
+            <div class="fieldHeadRight">
+              <p>Talks, demos, and field notes from the team behind Mantis.</p>
+              <a class="pillBtn pillSmall" href={PLAYLIST_URL} target="_blank" rel="noopener noreferrer">
+                View the playlist <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
 
-            <div class="researchMedia" data-reveal style="--d: 110ms">
-              {fieldImages.map((img, i) => (
-                <figure class={`fieldFig${img.big ? ' fieldFig--big' : ''}${'wide' in img && img.wide ? ' fieldFig--wide' : ''}`} key={img.src}>
-                  <div class="fieldFigClip" data-parallax>
-                    <img src={img.src} alt={img.alt} loading="lazy" />
-                  </div>
-                  <figcaption>
-                    <span>0{i + 1}</span>
-                    {img.caption}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+          <div class="fieldGallery">
+            {fieldImages.map((img, i) => (
+              <figure
+                class={`fieldFig${img.big ? ' fieldFig--big' : ''}${'wide' in img && img.wide ? ' fieldFig--wide' : ''}`}
+                key={img.src}
+                data-reveal
+                style={`--d: ${i * 70}ms`}
+              >
+                <div class="fieldFigClip" data-parallax>
+                  <img src={img.src} alt={img.alt} loading="lazy" />
+                </div>
+                <figcaption>
+                  <span>0{i + 1}</span>
+                  {img.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
-      <!-- 09 Contact CTA -->
+      <!-- 06 Contact -->
       <section class="cta" id="contact" aria-labelledby="contact-title">
         <div class="ctaGlow ctaGlow--a" aria-hidden="true" />
         <div class="ctaGlow ctaGlow--b" aria-hidden="true" />
         <img class="ctaMark" src="/brand/mantis-mark-light.png" alt="" aria-hidden="true" />
 
-        <div class="wrap ctaGrid">
-          <div class="ctaCopy" data-reveal>
-            <p class="kEyebrow kEyebrow--light">09 — Next step</p>
-            <h2 class="ctaTitle" id="contact-title">
-              Bring your knowledge <em>into view.</em>
-            </h2>
+        <div class="wrap ctaGrid" data-reveal>
+          <div class="ctaCopy">
+            <p class="kEyebrow kEyebrow--light">06 — Contact</p>
+            <h2 class="ctaTitle" id="contact-title">Bring your knowledge into view.</h2>
             <p class="ctaText">
-              Bring one team, one dataset, or one question. We will show you the map, the evidence,
-              and what your team can do next.
+              Tell us what your team is trying to understand. We will show you the map, the evidence,
+              and what your team could do next.
             </p>
+          </div>
+
+          <div class="ctaPanel">
             <div class="ctaActions">
               <a class="mxBtn mxBtn--lime" href={`mailto:${email}`} data-magnetic>
                 Talk to us <span aria-hidden="true">↗</span>
               </a>
               <CopyEmail client:load email={email} />
             </div>
-            <p class="ctaEmail">
-              <span>Email</span> <a href={`mailto:${email}`}>{email}</a>
+            <p class="ctaEmailLine">
+              <span class="mapMono">Email</span> <a href={`mailto:${email}`}>{email}</a>
             </p>
-          </div>
-
-          <div class="ctaCards" data-reveal style="--d: 110ms">
-            <a class="ctaCard" href={MANTIS_URL} target="_blank" rel="noopener noreferrer">
-              <span class="ctaCardLabel">Flagship product</span>
-              <span class="ctaCardTitle">Open Mantis</span>
-              <span class="ctaCardDesc">Explore the live product, docs, and public Spaces.</span>
-              <span class="ctaCardArrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="ctaCard" href={DOCS_URL} target="_blank" rel="noopener noreferrer">
-              <span class="ctaCardLabel">For builders</span>
-              <span class="ctaCardTitle">Read the docs</span>
-              <span class="ctaCardDesc">Spaces, Composer, workflows, MCP, CLI, and the API.</span>
-              <span class="ctaCardArrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="ctaCard ctaCard--small" href={DEV_URL} target="_blank" rel="noopener noreferrer">
-              <span class="ctaCardLabel">Developer API</span>
-              <span class="ctaCardTitle">Build on Mantis</span>
-              <span class="ctaCardArrow" aria-hidden="true">↗</span>
-            </a>
+            <div class="ctaLinks">
+              <a href={MANTIS_URL} target="_blank" rel="noopener noreferrer">Open Mantis <span aria-hidden="true">↗</span></a>
+              <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">Documentation <span aria-hidden="true">↗</span></a>
+              <span>Cambridge, Massachusetts</span>
+            </div>
           </div>
         </div>
       </section>
@@ -720,59 +874,40 @@ const structuredData = {
     <footer class="ft">
       <div class="wrap ftTop">
         <div class="ftBrand">
-          <a class="ftLogo" href="#top" aria-label="Mantis by Mentix — back to top">
+          <a class="ftLogo" href="#top" aria-label="Mentix — back to top">
             <img src="/brand/mantis-mark-light.png" alt="" width={36} height={36} />
-            <span>Mantis</span>
+            <span>Mentix</span>
           </a>
-          <p class="ftBy">A Mentix Inc. company</p>
           <p class="ftTag">Representation intelligence for the enterprise.</p>
-          <p class="ftMit">
-            Mantis is our licensed technology, developed at the Kellis Lab at MIT CSAIL. Mentix Inc.
-            is an independent company.
-          </p>
+          <p class="ftMit">{MIT_LINE}</p>
         </div>
 
         <nav class="ftCols" aria-label="Footer">
           <div class="ftCol">
             <h3>Platform</h3>
-            <a href="#platform">Spaces</a>
+            <a href="#mantis">Mantis</a>
             <a href="#spaces">Live maps</a>
-            <a href="#platform">Composer</a>
-            <a href="#platform">Workflows</a>
-            <a href="#platform">Models</a>
-            <a href="#platform">Developers</a>
+            <a href="#platform">Platform overview</a>
+            <a href={DEV_URL} target="_blank" rel="noopener noreferrer">Developer API ↗</a>
+            <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">Documentation ↗</a>
           </div>
           <div class="ftCol">
             <h3>Company</h3>
+            <a href="#thesis">Thesis</a>
             <a href="#services">Services</a>
             <a href="#partners">Partners</a>
-            <a href="#careers">Careers</a>
-            <a href="#research">Research</a>
+            <a href="#engage">How we work</a>
+            <a href="#research">Origin</a>
             <a href="#contact">Contact</a>
           </div>
           <div class="ftCol">
             <h3>Connect</h3>
-            <a href={MANTIS_URL} target="_blank" rel="noopener noreferrer">Open Mantis ↗</a>
-            <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">Documentation ↗</a>
-            <a href={DEV_URL} target="_blank" rel="noopener noreferrer">Developer API ↗</a>
             <a href={`mailto:${email}`}>{email}</a>
             <a href="https://www.linkedin.com/company/mantisai/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href="https://github.com/Mentix-Inc" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <span>Cambridge, Massachusetts</span>
           </div>
         </nav>
-      </div>
-
-      <div class="ftMarquee" aria-hidden="true">
-        <div class="ftMarqueeTrack">
-          {[0, 1].map((dup) => (
-            <div class="ftMarqueeGroup" key={dup}>
-              <span>Representation intelligence</span>
-              <i>✦</i>
-              <span>Mantis by Mentix</span>
-              <i>✦</i>
-            </div>
-          ))}
-        </div>
       </div>
 
       <div class="wrap ftBottom">

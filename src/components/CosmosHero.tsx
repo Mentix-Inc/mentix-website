@@ -162,14 +162,14 @@ function buildGeometry(total: number) {
   const rands = new Float32Array(total * 3);
 
   const clusters = [
-    { x: -0.56, y: 0.1, z: 0.02, rx: 0.42, ry: 0.24, rz: 0.16, rot: 0.35, n: 5200, c1: [0.38, 0.5, 1.0], c2: [0.58, 0.87, 1.0], lobes: 3 },
-    { x: 0.34, y: 0.36, z: -0.12, rx: 0.32, ry: 0.25, rz: 0.14, rot: -0.7, n: 3400, c1: [0.78, 0.94, 0.38], c2: [0.42, 0.86, 0.62], lobes: 3 },
-    { x: 0.62, y: -0.18, z: 0.16, rx: 0.26, ry: 0.16, rz: 0.11, rot: 0.2, n: 2500, c1: [1.0, 0.62, 0.32], c2: [1.0, 0.83, 0.52], lobes: 2 },
-    { x: -0.18, y: -0.36, z: -0.12, rx: 0.3, ry: 0.17, rz: 0.1, rot: -0.3, n: 2300, c1: [0.78, 0.64, 1.0], c2: [0.96, 0.56, 0.86], lobes: 2 },
-    { x: 0.04, y: 0.56, z: 0.14, rx: 0.2, ry: 0.12, rz: 0.08, rot: 0.9, n: 1400, c1: [0.5, 0.87, 1.0], c2: [0.34, 0.68, 1.0], lobes: 2 },
-    { x: -0.82, y: -0.28, z: -0.14, rx: 0.18, ry: 0.13, rz: 0.08, rot: 0.6, n: 1100, c1: [1.0, 0.44, 0.5], c2: [1.0, 0.63, 0.37], lobes: 2 },
-    { x: 0.86, y: 0.4, z: 0.06, rx: 0.16, ry: 0.12, rz: 0.08, rot: -0.4, n: 900, c1: [0.86, 0.94, 0.56], c2: [0.98, 0.96, 0.86], lobes: 2 },
-    { x: -0.2, y: 0.08, z: 0.2, rx: 0.34, ry: 0.27, rz: 0.12, rot: 0.1, n: 2800, c1: [0.42, 0.62, 1.0], c2: [0.8, 0.94, 0.52], lobes: 3 },
+    { x: -0.56, y: 0.1, z: 0.02, rx: 0.42, ry: 0.24, rz: 0.16, rot: 0.35, n: 5200, c1: [0.094, 0.243, 0.98], c2: [0.5, 0.72, 1.0], lobes: 3 },
+    { x: 0.34, y: 0.36, z: -0.12, rx: 0.32, ry: 0.25, rz: 0.14, rot: -0.7, n: 3400, c1: [0.498, 0.624, 0.961], c2: [0.72, 0.85, 1.0], lobes: 3 },
+    { x: 0.62, y: -0.18, z: 0.16, rx: 0.26, ry: 0.16, rz: 0.11, rot: 0.2, n: 2500, c1: [0.2, 0.42, 1.0], c2: [0.55, 0.8, 1.0], lobes: 2 },
+    { x: -0.18, y: -0.36, z: -0.12, rx: 0.3, ry: 0.17, rz: 0.1, rot: -0.3, n: 2300, c1: [0.12, 0.32, 0.9], c2: [0.45, 0.68, 1.0], lobes: 2 },
+    { x: 0.04, y: 0.56, z: 0.14, rx: 0.2, ry: 0.12, rz: 0.08, rot: 0.9, n: 1400, c1: [0.5, 0.86, 1.0], c2: [0.094, 0.243, 0.98], lobes: 2 },
+    { x: -0.82, y: -0.28, z: -0.14, rx: 0.18, ry: 0.13, rz: 0.08, rot: 0.6, n: 1100, c1: [0.56, 0.76, 1.0], c2: [0.36, 0.58, 1.0], lobes: 2 },
+    { x: 0.86, y: 0.4, z: 0.06, rx: 0.16, ry: 0.12, rz: 0.08, rot: -0.4, n: 900, c1: [0.86, 0.94, 1.0], c2: [0.72, 0.86, 1.0], lobes: 2 },
+    { x: -0.2, y: 0.08, z: 0.2, rx: 0.34, ry: 0.27, rz: 0.12, rot: 0.1, n: 2800, c1: [0.16, 0.36, 0.98], c2: [0.56, 0.7, 1.0], lobes: 3 },
   ];
 
   let i = 0;
@@ -570,9 +570,16 @@ export default function CosmosHero() {
           <span className="hxAura hxAura--lime" />
           <span className="hxAura hxAura--amber" />
         </div>
+        <div className="hxMark" aria-hidden="true">
+          MENTIX
+        </div>
         <canvas ref={canvasRef} className="hxCanvas" aria-hidden="true" />
         <div className="hxGrain" aria-hidden="true" />
         <div className="hxVignette" aria-hidden="true" />
+        <div className="hxRails" aria-hidden="true">
+          <span className="hxRail hxRail--l">MENTIX / 001</span>
+          <span className="hxRail hxRail--r">CAMBRIDGE, MA · 2026</span>
+        </div>
 
         <div className="hxUi">
           <div className="wrap hxCopy" ref={copyRef}>
@@ -588,19 +595,20 @@ export default function CosmosHero() {
                 knows more than
               </span>
               <span className="hxLine heroIn" style={{ '--d': '380ms' } as React.CSSProperties}>
-                it can <em>see</em>.
+                it can <span className="hxAccent">see.</span>
               </span>
             </h1>
             <p className="hxSub heroIn" style={{ '--d': '520ms' } as React.CSSProperties}>
-              Mentix turns documents, data, and media into living maps where people and AI reason
-              together — every answer tied to its evidence.
+              Mentix builds representation intelligence. We turn documents, data, and media into
+              shared maps where people and AI reason together — every conclusion tied to its
+              evidence.
             </p>
             <div className="hxActions heroIn" style={{ '--d': '620ms' } as React.CSSProperties}>
               <a className="mxBtn mxBtn--ivory" href="#platform">
                 Explore the platform <span aria-hidden="true">↗</span>
               </a>
               <a className="mxBtn mxBtn--glass" href="#contact">
-                Book a walkthrough <span aria-hidden="true">→</span>
+                Talk to us <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
@@ -611,15 +619,15 @@ export default function CosmosHero() {
               COVID-19 PBMC <b>59,572</b>
             </span>
             <span className="hxTag" style={{ left: '82%', top: '27%' }}>
-              <i style={{ background: '#c8f560' }} />
+              <i style={{ background: '#8fb0ff' }} />
               SEA-AD <b>156,313</b>
             </span>
             <span className="hxTag" style={{ left: '64%', top: '45%' }}>
-              <i style={{ background: '#c8a2ff' }} />
+              <i style={{ background: '#7f9ff5' }} />
               Kinase inhibitors <b>26,970</b>
             </span>
             <span className="hxTag" style={{ left: '80%', top: '60%' }}>
-              <i style={{ background: '#ffb86b' }} />
+              <i style={{ background: '#dbe6ff' }} />
               S&amp;P 500 <b>14,207</b>
             </span>
           </div>
@@ -627,7 +635,9 @@ export default function CosmosHero() {
 
         <div className="hxReveal" ref={revealRef} aria-hidden="true">
           <p>
-            Every point, <em>a place.</em>
+            When knowledge becomes a map,
+            <br />
+            people stop searching and <span className="hxRevealAccent">start seeing.</span>
           </p>
         </div>
 
@@ -637,9 +647,9 @@ export default function CosmosHero() {
             <span>
               Now mapping <b>COVID-19 PBMC</b>
             </span>
-            <span className="hxLiveMeta">59,572 records · 7 live maps</span>
+            <span className="hxLiveMeta">59,572 records · open map</span>
           </div>
-          <a className="hxScroll" href="#manifesto">
+          <a className="hxScroll" href="#thesis">
             <span>Scroll to explore</span>
             <i aria-hidden="true">↓</i>
           </a>
