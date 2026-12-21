@@ -16,12 +16,14 @@ export default function CopyEmail({ email }: { email: string }) {
   return (
     <button
       type="button"
-      className={`btn btnGhostDark copyEmail${copied ? ' is-copied' : ''}`}
+      className={`mxBtn mxBtn--glass copyEmail${copied ? ' is-copied' : ''}`}
       onClick={copy}
       aria-live="polite"
     >
       {copied ? 'Copied to clipboard' : `Copy ${email}`}
-      <span className="btnArrow" aria-hidden="true">{copied ? '✓' : '+'}</span>
+      <span className="mxBtnIcon" aria-hidden="true">
+        {copied ? '✓' : '+'}
+      </span>
     </button>
   );
 }

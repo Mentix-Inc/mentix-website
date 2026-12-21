@@ -7,7 +7,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reduced) {
   const lenis = new Lenis({
     autoRaf: true,
-    lerp: 0.11,
+    lerp: 0.1,
     anchors: true,
   });
   (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
@@ -27,7 +27,7 @@ if (reduced || !('IntersectionObserver' in window)) {
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+    { threshold: 0.08, rootMargin: '0px 0px -5% 0px' },
   );
   revealEls.forEach((el) => io.observe(el));
 }
@@ -45,8 +45,8 @@ if (wordsBlock) {
       ticking = false;
       const rect = wordsBlock.getBoundingClientRect();
       const vh = window.innerHeight;
-      const startY = vh * 0.82;
-      const endY = vh * 0.34;
+      const startY = vh * 0.84;
+      const endY = vh * 0.3;
       const raw = (startY - rect.top) / Math.max(1, rect.height + (startY - endY));
       const p = Math.min(1, Math.max(0, raw));
       const active = Math.round(p * words.length);
@@ -78,7 +78,7 @@ if (counters.length) {
     const animate = (el: HTMLElement) => {
       const target = Number(el.dataset.count) || 0;
       const t0 = performance.now();
-      const dur = 1500;
+      const dur = 1600;
       const tick = (now: number) => {
         const p = Math.min(1, (now - t0) / dur);
         const eased = 1 - Math.pow(1 - p, 3);
@@ -96,7 +96,7 @@ if (counters.length) {
           }
         }
       },
-      { threshold: 0.5 },
+      { threshold: 0.45 },
     );
     counters.forEach((el) => {
       format(el, 0);
@@ -105,26 +105,49 @@ if (counters.length) {
   }
 }
 
-/* Research trace SVG: draw lines in when the figure enters view. */
-const trace = document.querySelector<SVGSVGElement>('[data-trace]');
-if (trace) {
-  if (reduced || !('IntersectionObserver' in window)) {
-    trace.classList.add('is-drawn');
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          trace.classList.add('is-drawn');
-          io.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(trace);
+/* Scroll-linked media parallax. */
+const parallaxEls = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+if (parallaxEls.length) {
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    for (const el of parallaxEls) {
+      const rect = el.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const p = Math.max(-1, Math.min(1, (center - vh / 2) / (vh / 2 + rect.height / 2)));
+      el.style.setProperty('--py', p.toFixed(4));
+    }
+  };
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+}
+
+/* Magnetic hover for primary actions and orb pins. */
+const magnets = Array.from(document.querySelectorAll<HTMLElement>('[data-magnetic]'));
+if (magnets.length && !reduced && window.matchMedia('(hover: hover)').matches) {
+  for (const el of magnets) {
+    el.addEventListener('pointermove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.setProperty('--mx', `${(x * 10).toFixed(2)}px`);
+      el.style.setProperty('--my', `${(y * 8).toFixed(2)}px`);
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.setProperty('--mx', '0px');
+      el.style.setProperty('--my', '0px');
+    });
   }
 }
 
-/* Subtle pointer tilt on cards that opt in. */
+/* Subtle pointer tilt on visual frames that opt in. */
 const tilts = Array.from(document.querySelectorAll<HTMLElement>('[data-tilt]'));
 if (tilts.length && !reduced && window.matchMedia('(hover: hover)').matches) {
   for (const card of tilts) {
@@ -132,8 +155,8 @@ if (tilts.length && !reduced && window.matchMedia('(hover: hover)').matches) {
       const rect = card.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.setProperty('--tilt-x', `${(-y * 2.4).toFixed(2)}deg`);
-      card.style.setProperty('--tilt-y', `${(x * 2.8).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-x', `${(-y * 1.6).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${(x * 1.8).toFixed(2)}deg`);
     });
     card.addEventListener('pointerleave', () => {
       card.style.setProperty('--tilt-x', '0deg');
