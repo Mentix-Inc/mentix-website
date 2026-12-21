@@ -39,6 +39,79 @@ function clamp(v: number, lo: number, hi: number) {
   return Math.max(lo, Math.min(hi, v));
 }
 
+function BlockIcon({ id }: { id: string }) {
+  const common = {
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.7,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true,
+  };
+  switch (id) {
+    case 'docs':
+      return (
+        <svg {...common}>
+          <path d="M7 3.5h7l4 4v13H7z" />
+          <path d="M14 3.5v4h4M10 12h5M10 15.5h4" />
+        </svg>
+      );
+    case 'data':
+      return (
+        <svg {...common}>
+          <path d="M5 20V10M10 20V4M15 20v-7M20 20V8" />
+        </svg>
+      );
+    case 'media':
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="5" width="17" height="14" rx="2" />
+          <circle cx="9" cy="10" r="1.6" />
+          <path d="m5 17 4.5-4 3 2.5L16 12l3.5 4" />
+        </svg>
+      );
+    case 'models':
+      return (
+        <svg {...common}>
+          <path d="m12 3 8 4.5-8 4.5-8-4.5z" />
+          <path d="m4 12 8 4.5 8-4.5M4 16.5 12 21l8-4.5" />
+        </svg>
+      );
+    case 'agents':
+      return (
+        <svg {...common}>
+          <path d="M12 3.5 13.9 9l5.6 2-5.6 2L12 18.5 10.1 13 4.5 11l5.6-2z" />
+          <path d="M19 3.5v3M17.5 5h3" />
+        </svg>
+      );
+    case 'flows':
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="4" width="6" height="6" rx="1.5" />
+          <rect x="14.5" y="14" width="6" height="6" rx="1.5" />
+          <path d="M9.5 7h3a2 2 0 0 1 2 2v5M14.5 12l-2 2 2 2" />
+        </svg>
+      );
+    case 'evidence':
+      return (
+        <svg {...common}>
+          <path d="M12 3.5 19 6v6c0 4-3 6.5-7 8.5-4-2-7-4.5-7-8.5V6z" />
+          <path d="m8.8 11.7 2.3 2.3 4.2-4.4" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <circle cx="9" cy="8.5" r="3" />
+          <path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5" />
+          <circle cx="17" cy="9.5" r="2.3" />
+          <path d="M16 14.2c2.4-.2 4.1 1.2 4.5 3.8" />
+        </svg>
+      );
+  }
+}
+
 function PreviewVisual({ id }: { id: string }) {
   switch (id) {
     case 'docs':
@@ -106,6 +179,7 @@ function PreviewVisual({ id }: { id: string }) {
           <span className="pvBubble pvBubble--bot">
             <b>3 trials match.</b> Linked to 7 sources and 2 protocols.
           </span>
+          <img className="pvAgentShot" src="/media/agent-inspector.jpg" alt="" />
         </div>
       );
     case 'flows':
@@ -167,6 +241,7 @@ export default function ModularBuilder() {
   const rafRef = useRef(0);
   const startedRef = useRef(false);
   const svgRef = useRef<SVGSVGElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(0);
   const [hoverId, setHoverId] = useState<string | null>(null);
   const hovered = BLOCKS.find((b) => b.id === hoverId) ?? null;
@@ -174,7 +249,6 @@ export default function ModularBuilder() {
   useEffect(() => {
     const board = boardRef.current;
     if (!board) return;
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
     const size = () => ({
       w: board.clientWidth,
@@ -378,13 +452,6 @@ export default function ModularBuilder() {
       if (startedRef.current) return;
       startedRef.current = true;
       last = performance.now();
-      if (reduced) {
-        // No falling motion: settle immediately in a calm stack.
-        scatter(true);
-        board.classList.add('has-played');
-        render();
-        return;
-      }
       rafRef.current = requestAnimationFrame(tick);
     };
 
@@ -414,14 +481,13 @@ export default function ModularBuilder() {
     });
     ro.observe(board);
 
-    // Live connections between nearby blocks, plus links into one shared solution node.
+    // Live connections between nearby blocks.
     const svg = svgRef.current;
     const NS = 'http://www.w3.org/2000/svg';
     if (svg) {
       svg.innerHTML = '';
     }
     const pairEls: { el: SVGLineElement; i: number; j: number }[] = [];
-    const coreEls: { el: SVGLineElement; idx: number }[] = [];
     if (svg) {
       for (let i = 0; i < BLOCKS.length; i++) {
         for (let j = i + 1; j < BLOCKS.length; j++) {
@@ -431,48 +497,18 @@ export default function ModularBuilder() {
           svg.appendChild(el);
           pairEls.push({ el: el as SVGLineElement, i, j });
         }
-        const cel = document.createElementNS(NS, 'line');
-        cel.setAttribute('class', 'modLink modLink--core');
-        cel.style.opacity = '0';
-        svg.appendChild(cel);
-        coreEls.push({ el: cel as SVGLineElement, idx: i });
       }
     }
-    const coreNode = board.querySelector<HTMLElement>('.modCore');
-    const statusNode = board.querySelector<HTMLElement>('[data-mod-status]');
-    const coreSmooth = new Array(BLOCKS.length).fill(0) as number[];
+    const linksNode = board.closest('.modWrap')?.querySelector<HTMLElement>('[data-mod-links]') ?? null;
     const pairSmooth = new Array(pairEls.length).fill(0) as number[];
-    let lastStatus = '';
-    let solvedHold = 0;
+    let lastLinks = -1;
 
     drawLinks = () => {
-      const { w, h } = size();
+      const { w } = size();
       const bodies = bodiesRef.current;
       if (!bodies.length) return;
-      const cx = coreNode ? coreNode.offsetLeft + coreNode.offsetWidth / 2 : w / 2;
-      const cy = coreNode ? coreNode.offsetTop + coreNode.offsetHeight / 2 : 56;
-      const nearLimit = clamp(w * 0.3, 220, 330);
-      let linked = 0;
-
-      for (let i = 0; i < bodies.length; i++) {
-        const b = bodies[i];
-        const px = b.x + b.w / 2;
-        const py = b.y + b.h / 2;
-        const speed = Math.hypot(b.vx, b.vy);
-        const settled = !b.held && speed < 60 && b.y > h * 0.05;
-        const target = b.held ? 0.05 : settled ? 0.62 : Math.max(0.1, 0.36 - py / (h * 2.2));
-        coreSmooth[i] += (target - coreSmooth[i]) * 0.09;
-        if (settled) linked += 1;
-        const core = coreEls[i];
-        if (core) {
-          core.el.setAttribute('x1', String(cx));
-          core.el.setAttribute('y1', String(cy));
-          core.el.setAttribute('x2', String(px));
-          core.el.setAttribute('y2', String(py));
-          core.el.style.opacity = coreSmooth[i].toFixed(3);
-          core.el.style.strokeWidth = (0.8 + coreSmooth[i] * 1.1).toFixed(2);
-        }
-      }
+      const nearLimit = clamp(w * 0.36, 260, 430);
+      let active = 0;
 
       for (let p = 0; p < pairEls.length; p++) {
         const pair = pairEls[p];
@@ -483,35 +519,56 @@ export default function ModularBuilder() {
         const bx = b.x + b.w / 2;
         const by = b.y + b.h / 2;
         const dist = Math.hypot(ax - bx, ay - by);
-        const target = dist < nearLimit ? (1 - dist / nearLimit) * 0.5 : 0;
+        const target = dist < nearLimit ? 0.44 + 0.44 * (1 - dist / nearLimit) : 0;
         pairSmooth[p] += (target - pairSmooth[p]) * 0.12;
-        if (pairSmooth[p] > 0.015) {
+        if (pairSmooth[p] > 0.02) {
           pair.el.setAttribute('x1', String(ax));
           pair.el.setAttribute('y1', String(ay));
           pair.el.setAttribute('x2', String(bx));
           pair.el.setAttribute('y2', String(by));
           pair.el.style.opacity = pairSmooth[p].toFixed(3);
+          active += 1;
         } else {
           pair.el.style.opacity = '0';
         }
       }
 
-      const held = bodies.some((b) => b.held);
-      if (linked === bodies.length && !held) solvedHold = Math.min(1, solvedHold + 0.08);
-      else solvedHold = Math.max(0, solvedHold - 0.2);
-      board.classList.toggle('is-solved', solvedHold > 0.7);
-      const status = held
-        ? 'Drop to reconnect'
-        : solvedHold > 0.7
-          ? 'Connected · one shared map'
-          : linked <= 0
-            ? 'Drop the blocks in'
-            : `${linked}/${bodies.length} modules linked`;
-      if (statusNode && status !== lastStatus) {
-        statusNode.textContent = status;
-        lastStatus = status;
+      if (linksNode && active !== lastLinks) {
+        linksNode.textContent = active === 0 ? 'No links yet' : `${active} live links`;
+        lastLinks = active;
       }
     };
+
+    // Keep the hover preview beside the pointer, inside the board.
+    const movePreview = (e: PointerEvent) => {
+      const preview = previewRef.current;
+      if (!preview) return;
+      const r = board.getBoundingClientRect();
+      const pw = preview.offsetWidth || 264;
+      const ph = preview.offsetHeight || 232;
+      let x = e.clientX - r.left + 18;
+      let y = e.clientY - r.top - ph * 0.5;
+      if (x + pw > r.width - 10) x = e.clientX - r.left - pw - 18;
+      if (x < 10) x = 10;
+      if (y < 54) y = 54;
+      if (y + ph > r.height - 10) y = r.height - ph - 10;
+      preview.style.left = `${x}px`;
+      preview.style.top = `${y}px`;
+    };
+    const onBoardMove = (e: PointerEvent) => {
+      if (board.classList.contains('is-grabbing')) {
+        setHoverId(null);
+        return;
+      }
+      movePreview(e);
+      const target = (e.target as HTMLElement).closest?.<HTMLElement>('[data-block]');
+      setHoverId(target?.dataset.block ?? null);
+    };
+    const onBoardLeave = () => {
+      if (!board.classList.contains('is-grabbing')) setHoverId(null);
+    };
+    board.addEventListener('pointermove', onBoardMove);
+    board.addEventListener('pointerleave', onBoardLeave);
 
     const pointers = new Map<number, { id: string; ox: number; oy: number; lx: number; ly: number; lt: number }>();
 
@@ -527,7 +584,12 @@ export default function ModularBuilder() {
       const body = bodiesRef.current.find((b) => b.id === id);
       if (!body) return;
       e.preventDefault();
-      board.setPointerCapture(e.pointerId);
+      setHoverId(null);
+      try {
+        board.setPointerCapture(e.pointerId);
+      } catch {
+        // Pointer capture is best-effort; window listeners still end the drag.
+      }
       target.classList.add('is-dragging');
       board.classList.add('is-grabbing', 'has-played');
       body.held = true;
@@ -592,14 +654,6 @@ export default function ModularBuilder() {
       scatter();
       last = performance.now();
       acc = 0;
-      solvedHold = 0;
-      board.classList.remove('is-solved');
-      if (reduced) {
-        scatter(true);
-        board.classList.add('has-played');
-        render();
-        return;
-      }
       if (!startedRef.current) start();
       render();
     };
@@ -614,6 +668,8 @@ export default function ModularBuilder() {
       board.removeEventListener('pointerup', onUp);
       board.removeEventListener('pointercancel', onUp);
       board.removeEventListener('lostpointercapture', onUp);
+      board.removeEventListener('pointermove', onBoardMove);
+      board.removeEventListener('pointerleave', onBoardLeave);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
       reset?.removeEventListener('click', onReset);
@@ -629,7 +685,9 @@ export default function ModularBuilder() {
           <span className="modHudDot" aria-hidden="true" />
           <span>{count || 8} modules</span>
           <span className="modHudDot" aria-hidden="true" />
-          <span className="modHudHint">Drag a block · drop it · build the whole</span>
+          <span data-mod-links>No links yet</span>
+          <span className="modHudDot" aria-hidden="true" />
+          <span className="modHudHint">Hover a block to see it at work</span>
         </div>
         <button type="button" className="modReset" data-reset>
           <span aria-hidden="true">↺</span> Drop again
@@ -644,16 +702,8 @@ export default function ModularBuilder() {
           DRAG · DROP · CONNECT
         </div>
         <div className="modFloor" aria-hidden="true" />
+        <img className="modWatermark" src="/brand/mantis-mark-light.png" alt="" width={280} height={280} aria-hidden="true" />
         <svg className="modLinks" ref={svgRef} aria-hidden="true" />
-        <div className="modCore" aria-hidden="true">
-          <span className="modCoreOrbit">
-            <i />
-          </span>
-          <span className="modCoreText">
-            <b>One solution</b>
-            <span data-mod-status>Drop the blocks in</span>
-          </span>
-        </div>
         {BLOCKS.map((b, i) => (
           <div
             key={b.id}
@@ -667,15 +717,14 @@ export default function ModularBuilder() {
             tabIndex={0}
             aria-label={`${b.label} block. Drag and drop to move it.`}
             style={{ width: b.w, height: b.h }}
-            onPointerEnter={() => setHoverId(b.id)}
-            onPointerLeave={() => setHoverId((cur) => (cur === b.id ? null : cur))}
-            onPointerDown={() => setHoverId(null)}
-            onPointerUp={() => setHoverId(null)}
             onFocus={() => setHoverId(b.id)}
             onBlur={() => setHoverId(null)}
           >
             <div className="modBlockTop">
-              <span className="modBlockNum">0{i + 1}</span>
+              <span className="modBlockId">
+                <BlockIcon id={b.id} />
+                <span className="modBlockNum">0{i + 1}</span>
+              </span>
               <span className="modBlockGrip" aria-hidden="true">
                 <i />
                 <i />
@@ -686,17 +735,24 @@ export default function ModularBuilder() {
             <div className="modBlockMeta">{b.meta}</div>
           </div>
         ))}
-        <div className={`modPreview${hovered ? ' is-on' : ''}`} aria-hidden="true">
+        <div className={`modPreview${hovered ? ' is-on' : ''}`} ref={previewRef} aria-hidden="true">
           {hovered && (
             <div className="modPreviewIn" key={hovered.id}>
               <div className="modPreviewTop">
-                <span>Example · {hovered.label}</span>
+                <span className="modPreviewKicker">
+                  <BlockIcon id={hovered.id} /> Example · {hovered.label}
+                </span>
                 <span>0{BLOCKS.findIndex((b) => b.id === hovered.id) + 1}</span>
               </div>
               <div className="modPreviewVisual">
                 <PreviewVisual id={hovered.id} />
               </div>
-              <div className="modPreviewTitle">{hovered.label}</div>
+              <div className="modPreviewTitleRow">
+                <span className="modPreviewTitle">{hovered.label}</span>
+                <span className="modPreviewIcon">
+                  <BlockIcon id={hovered.id} />
+                </span>
+              </div>
               <div className="modPreviewCaption">{hovered.meta} — one piece of the map.</div>
             </div>
           )}
