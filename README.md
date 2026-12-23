@@ -45,9 +45,8 @@ and labels, and each Space must be listed on the target site's front page.
 
 ## Content decisions to confirm before launch
 
-- Contact email: `hello@mentix.ai` is a placeholder; update it in
-  `src/pages/index.astro`, `src/pages/privacy.astro`, and `src/components/CopyEmail.tsx`
-  usage once the mailbox is confirmed.
+- Contact email: `manoli@mentix.ai` (set 2026-12-23 as the address for now).
+  It is defined in `src/pages/index.astro` and `src/pages/privacy.astro`.
 - Research wording: the site says Mantis grew out of research at MIT CSAIL and
   that Mentix Inc. is an independent company that MIT does not sponsor or
   endorse. Confirm with the team before publishing.
@@ -57,6 +56,29 @@ and labels, and each Space must be listed on the target site's front page.
 
 ## Deploying
 
-Run `npm run build` and serve `dist/` from any static host or CDN. Point
-`mentix.ai` (GoDaddy DNS) at that host only after the team agrees on the
-hosting target; do not change the existing MX records.
+The site is hosted on Cloudflare Pages: project `mentix`, production branch
+`main`. Build command `npm run build`; output directory `dist`.
+
+`.github/workflows/deploy.yml` builds the site and deploys `dist/` to the
+Cloudflare Pages project on every push to `main`, and on manual dispatch.
+Add two repository secrets under Settings > Secrets and variables > Actions:
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token with the **Cloudflare Pages:
+  Edit** permission.
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID that owns the project.
+
+### One-time setup (Cloudflare + GoDaddy)
+
+1. Add `mentix.ai` as a zone in the Cloudflare account (Free plan). Check that
+   the imported DNS records include the existing MX (ImprovMX), SPF TXT and
+   Microsoft verification TXT records.
+2. Create the Pages project with production branch `main`:
+   `npx wrangler pages project create mentix --production-branch main`.
+3. At GoDaddy, replace the domain's nameservers with the two Cloudflare
+   nameservers shown for the zone. The domain stays registered at GoDaddy; only
+   DNS hosting moves. Mail records keep working from the Cloudflare zone. Do not
+   delete the MX, SPF or verification TXT records.
+4. In the Pages project, add the custom domains `mentix.ai` and
+   `www.mentix.ai`. Cloudflare creates the proxied CNAME records itself (CNAME
+   flattening at the apex).
+5. Turn on Always Use HTTPS for the zone.
