@@ -3,8 +3,12 @@ import '../styles/global.css';
 import '../styles/v5.css';
 import '../styles/site.css';
 import '../styles/brand.css';
+import '../styles/v7.css';
 import SiteHeader from '../components/SiteHeader';
+import OpeningHero from '../components/OpeningHero';
+import TextField from '../components/TextField';
 import CosmosHero from '../components/CosmosHero';
+import WordRing from '../components/WordRing';
 import LiquidBand from '../components/LiquidBand';
 import ProductTour from '../components/ProductTour';
 import ShowcaseExplorer from '../components/ShowcaseExplorer';
@@ -74,7 +78,7 @@ const thesisTokens = [
 const principles = [
   {
     n: '01',
-    title: 'Representation, not retrieval.',
+    title: 'Representation replaces retrieval.',
     text: 'We turn documents, data, and media into spaces where similarity, structure, and context are visible at a glance.',
   },
   {
@@ -84,7 +88,7 @@ const principles = [
   },
   {
     n: '03',
-    title: 'Built for your stack.',
+    title: 'Mantis fits the stack you already run.',
     text: 'Start with Google Workspace and Microsoft 365. Add models, workflows, and agents without locking your data in a black box.',
   },
 ];
@@ -105,9 +109,9 @@ const sources = [
 ];
 
 const mantisPoints = [
-  { title: 'Ask in plain language', text: 'No query language. Start from a question, a file, or a selection on the map.' },
-  { title: 'See the evidence', text: 'Answers point to clusters and records, so you can check the work in one click.' },
-  { title: 'Keep humans at the wheel', text: 'Teams explore, challenge the model, and decide what deserves attention next.' },
+  { title: 'Teams ask in plain language.', text: 'No query language is needed. Start from a question, a file, or a selection on the map.' },
+  { title: 'Every answer shows its evidence.', text: 'Answers point to clusters and records, so you can check the work in one click.' },
+  { title: 'People stay at the wheel.', text: 'Teams explore, challenge the model, and decide what deserves attention next.' },
 ];
 
 const mantisTags = [
@@ -266,7 +270,7 @@ const structuredData = {
     <SiteHeader client:load />
 
     <main id="main">
-      <CosmosHero client:load />
+      <OpeningHero client:load />
 
       <!-- Ticker ribbon -->
       <div class="ribbon" aria-hidden="true">
@@ -336,7 +340,7 @@ const structuredData = {
           <div class="secHead" data-reveal>
             <p class="kEyebrow">01 — Thesis</p>
             <div class="secHeadRow">
-              <h2 class="secTitle" id="thesis-title">A new canvas for what your organization knows.</h2>
+              <h2 class="secTitle" id="thesis-title">Mentix turns what your organization knows into a shared map.</h2>
               <a class="pillBtn" href="#platform">
                 Explore the platform <span aria-hidden="true">↗</span>
               </a>
@@ -371,29 +375,12 @@ const structuredData = {
             </ol>
           </div>
 
-          <div class="statsRow" data-reveal>
-            <div class="stat">
-              <span class="statNum" data-count="1">1</span>
-              <span class="statLabel">Shared map per team<br />documents, data, and media together</span>
-            </div>
-            <div class="stat">
-              <span class="statNum" data-count="295292">295,292</span>
-              <span class="statLabel">Records mapped in<br />live public previews</span>
-            </div>
-            <div class="stat">
-              <span class="statNum" data-count="0">0</span>
-              <span class="statLabel">Retrieval silos<br />one context for people and AI</span>
-            </div>
-            <div class="stat statText">
-              <span class="statTag">MIT CSAIL</span>
-              <span class="statLabel">{MIT_LINE}</span>
-            </div>
-          </div>
+          <WordRing />
         </div>
 
         <div class="sources" data-reveal>
           <div class="wrap sourcesHead">
-            <p class="kEyebrow">Reads from the sources your teams already trust</p>
+            <p class="kEyebrow">Mantis reads from the sources your teams already trust.</p>
           </div>
           <div class="srcMarquee" aria-label="Supported data sources">
             <div class="srcTrack">
@@ -411,13 +398,16 @@ const structuredData = {
         </div>
       </section>
 
+      <!-- The map: the star-map chapter, moved out of the opening -->
+      <CosmosHero client:load />
+
       <!-- 02 Featured spaces -->
       <section class="section showcase spaces sPaper2" id="spaces" aria-labelledby="spaces-title">
         <div class="wrapWide">
           <div class="secHead" data-reveal>
             <p class="kEyebrow">02 — Live previews</p>
             <div class="secHeadRow">
-              <h2 class="secTitle" id="spaces-title">Open a map. See the work.</h2>
+              <h2 class="secTitle" id="spaces-title">Open a live preview and see the work behind every point.</h2>
               <a class="pillBtn" href={MANTIS_URL} target="_blank" rel="noopener noreferrer">
                 Open Mantis <span aria-hidden="true">↗</span>
               </a>
@@ -461,7 +451,7 @@ const structuredData = {
           <div class="secHead" data-reveal>
             <p class="kEyebrow">03 — Platform</p>
             <div class="secHeadRow">
-              <h2 class="secTitle" id="platform-title">One platform for maps, agents, and evidence.</h2>
+              <h2 class="secTitle" id="platform-title">One platform builds the maps, answers the questions, and keeps the evidence attached.</h2>
               <a class="pillBtn" href="#contact">Talk to us <span aria-hidden="true">↗</span></a>
             </div>
             <div class="secRule" aria-hidden="true"></div>
@@ -484,16 +474,15 @@ const structuredData = {
           <div class="secHead secHeadDark" data-reveal>
             <p class="kEyebrow kEyebrow--light">04 — Flagship product</p>
             <div class="secHeadRow">
-              <h2 class="secTitle" id="mantis-title">Meet Mantis.</h2>
+              <h2 class="secTitle" id="mantis-title">Mantis turns your organization&rsquo;s documents, data, and media into one shared map.</h2>
               <a class="pillBtn pillLight" href={MANTIS_URL} target="_blank" rel="noopener noreferrer">
                 Open Mantis <span aria-hidden="true">↗</span>
               </a>
             </div>
             <div class="secRule" aria-hidden="true"></div>
             <p class="secLede">
-              Mantis is our flagship product. It turns an organization's documents, data, and media
-              into one shared map, with AI agents that work in the same space. Ask a question. See
-              the cluster. Check the evidence.
+              Mantis is our flagship product. It gives every team one shared map, with AI agents that
+              work in the same space. Ask a question. See the cluster. Check the evidence.
             </p>
           </div>
 
@@ -501,11 +490,7 @@ const structuredData = {
             <div class="mantisCopy" data-reveal>
               <p class="eyebrow eyebrowLight">Mantis workspace</p>
               <h3 class="mantisHeadline">
-                Ask.
-                <br />
-                Locate.
-                <br />
-                Ground.
+                Composer works inside the same map your team uses.
               </h3>
               <p class="mantisLead">
                 Composer, Mantis&rsquo;s agent, reads the map alongside your team. It searches,
@@ -570,7 +555,7 @@ const structuredData = {
               </div>
               <figcaption>
                 <span>02 / Multimodal</span>
-                Images, text, and records on one map.
+                Images, text, and records share one map.
               </figcaption>
             </figure>
           </div>
@@ -589,7 +574,7 @@ const structuredData = {
           <div class="secHead secHeadDark" data-reveal>
             <p class="kEyebrow kEyebrow--light">Services</p>
             <div class="secHeadRow">
-              <h2 class="secTitle" id="services-title">From first map to full deployment.</h2>
+              <h2 class="secTitle" id="services-title">Mentix works with your team from the first map to full deployment.</h2>
               <a class="pillBtn pillLight" href="#contact">Scope a project <span aria-hidden="true">↗</span></a>
             </div>
             <div class="secRule" aria-hidden="true"></div>
@@ -630,7 +615,7 @@ const structuredData = {
           <div class="secHead" data-reveal>
             <p class="kEyebrow">How we work with you</p>
             <div class="secHeadRow">
-              <h2 class="secTitle" id="engage-title">From hard question to running system.</h2>
+              <h2 class="secTitle" id="engage-title">We build a working system around your team&rsquo;s hardest question.</h2>
               <a class="pillBtn" href="#contact">Scope a solution <span aria-hidden="true">↗</span></a>
             </div>
             <div class="secRule" aria-hidden="true"></div>
@@ -650,13 +635,14 @@ const structuredData = {
           <div class="secHead" data-reveal>
             <p class="kEyebrow kEyebrow--light">Modular by design</p>
             <div class="secHeadRow">
-              <h2 class="secTitle" id="modular-title">Start with the pieces. End with one map.</h2>
+              <h2 class="secTitle" id="modular-title">Your stack connects into one shared map.</h2>
               <a class="pillBtn pillLight" href="#contact">Design your stack <span aria-hidden="true">↗</span></a>
             </div>
             <div class="secRule" aria-hidden="true"></div>
             <p class="secLede">
-              Your documents, data, and media already exist as separate pieces. Drag them, drop them,
-              and watch them connect into one shared map your people and agents can use.
+              Mentix connects the sources, models, and tools you already use, then adds the agents
+              and workflows your team needs on top. Hover or select a layer to see how each piece
+              supports the map.
             </p>
           </div>
 
@@ -670,7 +656,7 @@ const structuredData = {
           <div class="secHead" data-reveal>
             <p class="kEyebrow">Partners &amp; ecosystem</p>
             <div class="secHeadRow">
-              <h2 class="secTitle" id="partners-title">Built for the tools you already use.</h2>
+              <h2 class="secTitle" id="partners-title">Mantis runs with the tools your team already uses.</h2>
               <a class="pillBtn" href="mailto:hello@mentix.ai?subject=Partnership%20with%20Mentix">
                 Talk to partnerships <span aria-hidden="true">↗</span>
               </a>
@@ -732,11 +718,14 @@ const structuredData = {
 
       <!-- 05 Research -->
       <section class="section research" id="research" aria-labelledby="research-title">
+        <div class="rfField" aria-hidden="true">
+          <TextField src="/media/athens-grid.json" className="rfCanvas" dim={0.5} revealMs={2000} interactive={false} client:visible />
+        </div>
         <div class="wrap">
           <div class="secHead" data-reveal>
             <p class="kEyebrow">05 — Origin</p>
             <div class="secHeadRow">
-              <h2 class="secTitle" id="research-title">From the lab to the enterprise.</h2>
+              <h2 class="secTitle" id="research-title">Mantis began at the Kellis Lab at MIT CSAIL.</h2>
               <a class="pillBtn" href="#mantis">Meet Mantis <span aria-hidden="true">↗</span></a>
             </div>
             <div class="secRule" aria-hidden="true"></div>
@@ -746,7 +735,7 @@ const structuredData = {
           <div class="researchGrid">
             <div class="researchCopy" data-reveal>
               <p class="kEyebrow">Licensed technology</p>
-              <h3 class="researchTitle">Developed at the Kellis Lab at MIT CSAIL.</h3>
+              <h3 class="researchTitle">Mentix holds the commercial license and builds the product independently.</h3>
               <p class="researchText">
                 Mantis began at the Kellis Lab. Mentix Inc. holds the commercial
                 license and develops the product independently.
@@ -804,10 +793,10 @@ const structuredData = {
           <div class="fieldHead" data-reveal>
             <div>
               <p class="kEyebrow">Field notes</p>
-              <h3>Mantis in the field.</h3>
+              <h3>The team behind Mantis shares talks, demos, and field notes.</h3>
             </div>
             <div class="fieldHeadRight">
-              <p>Talks, demos, and field notes from the team behind Mantis.</p>
+              <p>These recordings cover cognitive cartography, data medicine, and the ideas behind the map.</p>
               <a class="pillBtn pillSmall" href={PLAYLIST_URL} target="_blank" rel="noopener noreferrer">
                 View the playlist <span aria-hidden="true">↗</span>
               </a>
@@ -837,6 +826,9 @@ const structuredData = {
 
       <!-- 06 Contact -->
       <section class="cta" id="contact" aria-labelledby="contact-title">
+        <div class="ctaField" aria-hidden="true">
+          <TextField src="/media/athens-grid.json" className="ctaFieldCanvas" dim={0.46} revealMs={2200} interactive={false} client:visible />
+        </div>
         <div class="ctaGlow ctaGlow--a" aria-hidden="true" />
         <div class="ctaGlow ctaGlow--b" aria-hidden="true" />
         <img class="ctaMark" src="/brand/mantis-mark-light.png" alt="" aria-hidden="true" />
@@ -878,7 +870,7 @@ const structuredData = {
             <img src="/brand/mantis-mark-light.png" alt="" width={36} height={36} />
             <span>Mentix</span>
           </a>
-          <p class="ftTag">Representation intelligence for the enterprise.</p>
+          <p class="ftTag">Mentix builds representation intelligence for the enterprise.</p>
           <p class="ftMit">{MIT_LINE}</p>
         </div>
 
@@ -886,7 +878,7 @@ const structuredData = {
           <div class="ftCol">
             <h3>Platform</h3>
             <a href="#mantis">Mantis</a>
-            <a href="#spaces">Live maps</a>
+            <a href="#spaces">Live previews</a>
             <a href="#platform">Platform overview</a>
             <a href={DEV_URL} target="_blank" rel="noopener noreferrer">Developer API ↗</a>
             <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">Documentation ↗</a>

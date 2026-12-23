@@ -6,7 +6,7 @@ const LINKS = [
   { href: '#thesis', label: 'Thesis', id: 'thesis' },
   { href: '#platform', label: 'Platform', id: 'platform' },
   { href: '#mantis', label: 'Mantis', id: 'mantis' },
-  { href: '#spaces', label: 'Live maps', id: 'spaces' },
+  { href: '#spaces', label: 'Live previews', id: 'spaces' },
   { href: '#services', label: 'Services', id: 'services' },
   { href: '#partners', label: 'Partners', id: 'partners' },
   { href: '#research', label: 'Origin', id: 'research' },
@@ -14,10 +14,16 @@ const LINKS = [
 
 const DOTS = [
   { href: '#top', label: 'Top', id: 'top' },
-  ...LINKS.slice(0, 5),
+  { href: '#thesis', label: 'Thesis', id: 'thesis' },
+  { href: '#map', label: 'The map', id: 'map' },
+  { href: '#spaces', label: 'Live previews', id: 'spaces' },
+  { href: '#platform', label: 'Platform', id: 'platform' },
+  { href: '#mantis', label: 'Mantis', id: 'mantis' },
+  { href: '#services', label: 'Services', id: 'services' },
   { href: '#engage', label: 'How we work', id: 'engage' },
   { href: '#stack', label: 'Stack builder', id: 'stack' },
-  ...LINKS.slice(5),
+  { href: '#partners', label: 'Partners', id: 'partners' },
+  { href: '#research', label: 'Origin', id: 'research' },
   { href: '#contact', label: 'Contact', id: 'contact' },
 ];
 

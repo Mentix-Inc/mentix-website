@@ -563,7 +563,7 @@ export default function CosmosHero() {
   }, []);
 
   return (
-    <section className="hx" id="top" ref={wrapRef} aria-labelledby="hero-title">
+    <section className="hx" id="map" ref={wrapRef} aria-labelledby="map-title">
       <div className="hxSticky" ref={stickyRef}>
         <div className="hxAuras" aria-hidden="true">
           <span className="hxAura hxAura--blue" />
@@ -585,23 +585,22 @@ export default function CosmosHero() {
           <div className="wrap hxCopy" ref={copyRef}>
             <p className="hxEyebrow heroIn" style={{ '--d': '80ms' } as React.CSSProperties}>
               <span className="hxPulse" aria-hidden="true" />
-              Representation intelligence · Mentix Inc.
+              The map · One shared representation
             </p>
-            <h1 id="hero-title" className="hxTitle">
+            <h2 id="map-title" className="hxTitle">
               <span className="hxLine heroIn" style={{ '--d': '180ms' } as React.CSSProperties}>
-                Every organization
+                Every record
               </span>
               <span className="hxLine heroIn" style={{ '--d': '280ms' } as React.CSSProperties}>
-                knows more than
+                has a place on
               </span>
               <span className="hxLine heroIn" style={{ '--d': '380ms' } as React.CSSProperties}>
-                it can <span className="hxAccent">see.</span>
+                the shared <span className="hxAccent">map.</span>
               </span>
-            </h1>
+            </h2>
             <p className="hxSub heroIn" style={{ '--d': '520ms' } as React.CSSProperties}>
-              Mentix builds representation intelligence. We turn documents, data, and media into
-              shared maps where people and AI reason together — every conclusion tied to its
-              evidence.
+              Mentix places documents, data, and media into one representation, so people and AI can
+              see the structure and check the evidence behind every answer.
             </p>
             <div className="hxActions heroIn" style={{ '--d': '620ms' } as React.CSSProperties}>
               <a className="mxBtn mxBtn--ivory" href="#platform">
@@ -649,14 +648,11 @@ export default function CosmosHero() {
             </span>
             <span className="hxLiveMeta">59,572 records · open map</span>
           </div>
-          <a className="hxScroll" href="#thesis">
-            <span>Scroll to explore</span>
+          <a className="hxScroll" href="#spaces">
+            <span>See the live previews</span>
             <i aria-hidden="true">↓</i>
           </a>
-          <p className="hxMit">
-            Mantis is our licensed technology, developed at the Kellis Lab at MIT CSAIL. Mentix Inc.
-            is an independent company.
-          </p>
+          <p className="hxMit">Every point is a real record, and every cluster has a name.</p>
         </div>
       </div>
     </section>

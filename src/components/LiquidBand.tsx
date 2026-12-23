@@ -437,9 +437,9 @@ export default function LiquidBand() {
             The method
           </p>
           <h2 className="lbTitle" id="method-title" data-reveal style={{ '--d': '80ms' } as React.CSSProperties}>
-            A new canvas
+            Mantis turns raw material into a map
             <br />
-            for <span className="lbAccent">curiosity.</span>
+            that people and AI <span className="lbAccent">use together.</span>
           </h2>
           <p className="lbLead" data-reveal style={{ '--d': '140ms' } as React.CSSProperties}>
             Every source becomes a point, every point belongs to a place, and every answer points

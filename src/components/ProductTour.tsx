@@ -15,7 +15,7 @@ const FEATURES = [
     index: '01',
     name: 'Spaces',
     kind: 'Semantic spaces',
-    title: 'Build visual spaces from complex, multi-source data.',
+    title: 'Teams build visual spaces from complex, multi-source data.',
     desc: 'Turn raw documents, tables, media, repositories, and scientific data into visual spaces where structure and relationships become visible.',
     bullets: [
       'Multi-source data ingestion',
@@ -35,7 +35,7 @@ const FEATURES = [
     index: '02',
     name: 'Composer',
     kind: 'Composer and agents',
-    title: 'Use Composer and MantisGPT on the map.',
+    title: 'Composer and MantisGPT work directly on the map.',
     desc: 'Selections, clusters, documents, and map context stay visible throughout the analysis. Every response links back to the records behind it.',
     bullets: [
       'Composer and MantisGPT',
@@ -55,7 +55,7 @@ const FEATURES = [
     index: '03',
     name: 'Multimodal',
     kind: 'Multimodal spaces',
-    title: 'Create unified spaces from every kind of material.',
+    title: 'Teams create unified spaces from every kind of material.',
     desc: 'Bring text, PDFs, tables, images, audio, video, coordinates, molecules, and biological data into one mapped space.',
     bullets: [
       'Images, audio, and video',
@@ -75,7 +75,7 @@ const FEATURES = [
     index: '04',
     name: 'Workflows',
     kind: 'Visual workflows',
-    title: 'Compose node-based data workflows.',
+    title: 'Teams compose node-based data workflows.',
     desc: 'Connect reusable steps, schedule runs, and carry mapped evidence into repeatable analysis.',
     bullets: [
       'Visual workflow builder',
@@ -95,7 +95,7 @@ const FEATURES = [
     index: '05',
     name: 'Models',
     kind: 'Models and services',
-    title: 'Choose models per Space.',
+    title: 'Teams choose the models behind each Space.',
     desc: 'Use OpenAI for managed chat and embeddings, or serve open instruct and embedding models privately with vLLM.',
     bullets: [
       'OpenAI chat and embeddings',
@@ -115,7 +115,7 @@ const FEATURES = [
     index: '06',
     name: 'Developers',
     kind: 'Developer tools',
-    title: 'Extend Mantis through MCP, the CLI, and the API.',
+    title: 'Developers extend Mantis through MCP, the CLI, and the API.',
     desc: 'Use custom panels, notebooks, and the developer API to put representation intelligence inside your own tools and products.',
     bullets: [
       'Mantis MCP tools',
