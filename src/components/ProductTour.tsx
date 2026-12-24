@@ -16,7 +16,7 @@ const FEATURES = [
     name: 'Spaces',
     kind: 'Semantic spaces',
     title: 'Teams build visual spaces from complex, multi-source data.',
-    desc: 'Mantis turns raw documents, tables, media, repositories, and scientific data into visual Spaces where structure and relationships become visible.',
+    desc: 'Turn raw documents, tables, media, repositories, and scientific data into visual spaces where structure and relationships become visible.',
     bullets: [
       'Multi-source data ingestion',
       'Automated embedding and clustering',
@@ -56,7 +56,7 @@ const FEATURES = [
     name: 'Multimodal',
     kind: 'Multimodal spaces',
     title: 'Teams create unified spaces from every kind of material.',
-    desc: 'Mantis brings text, PDFs, tables, images, audio, video, coordinates, molecules, and biological data into one mapped Space.',
+    desc: 'Bring text, PDFs, tables, images, audio, video, coordinates, molecules, and biological data into one mapped space.',
     bullets: [
       'Images, audio, and video',
       'CSV and XLSX',
@@ -76,7 +76,7 @@ const FEATURES = [
     name: 'Workflows',
     kind: 'Visual workflows',
     title: 'Teams compose node-based data workflows.',
-    desc: 'Teams connect reusable steps, schedule runs, and carry mapped evidence into repeatable analysis.',
+    desc: 'Connect reusable steps, schedule runs, and carry mapped evidence into repeatable analysis.',
     bullets: [
       'Visual workflow builder',
       'Custom Python steps',
@@ -116,7 +116,7 @@ const FEATURES = [
     name: 'Developers',
     kind: 'Developer tools',
     title: 'Developers extend Mantis through MCP, the CLI, and the API.',
-    desc: 'Teams use custom panels, notebooks, and the developer API to put representation intelligence inside their own tools and products.',
+    desc: 'Use custom panels, notebooks, and the developer API to put representation intelligence inside your own tools and products.',
     bullets: [
       'Mantis MCP tools',
       'CLI for Codex, Claude Code, and OpenCode',

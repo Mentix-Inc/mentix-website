@@ -3,10 +3,10 @@ import { useEffect, useState } from 'react';
 const MANTIS_URL = 'https://mantis.csail.mit.edu/';
 
 const LINKS = [
-  { href: '#demos', label: 'Solutions', id: 'demos' },
+  { href: '#thesis', label: 'Thesis', id: 'thesis' },
   { href: '#platform', label: 'Platform', id: 'platform' },
-  { href: '#spaces', label: 'Live previews', id: 'spaces' },
   { href: '#mantis', label: 'Mantis', id: 'mantis' },
+  { href: '#spaces', label: 'Live previews', id: 'spaces' },
   { href: '#services', label: 'Services', id: 'services' },
   { href: '#partners', label: 'Partners', id: 'partners' },
   { href: '#research', label: 'Origin', id: 'research' },
@@ -14,16 +14,13 @@ const LINKS = [
 
 const DOTS = [
   { href: '#top', label: 'Top', id: 'top' },
-  { href: '#demos', label: 'Solutions', id: 'demos' },
-  { href: '#platform', label: 'Platform', id: 'platform' },
-  { href: '#spaces', label: 'Live previews', id: 'spaces' },
+  { href: '#thesis', label: 'Thesis', id: 'thesis' },
   { href: '#map', label: 'The map', id: 'map' },
+  { href: '#spaces', label: 'Live previews', id: 'spaces' },
+  { href: '#platform', label: 'Platform', id: 'platform' },
   { href: '#mantis', label: 'Mantis', id: 'mantis' },
-  { href: '#method', label: 'The method', id: 'method' },
-  { href: '#thesis', label: 'Why it works', id: 'thesis' },
-  { href: '#engage', label: 'How we work', id: 'engage' },
   { href: '#services', label: 'Services', id: 'services' },
-  { href: '#scope', label: 'Scope a project', id: 'scope' },
+  { href: '#engage', label: 'How we work', id: 'engage' },
   { href: '#stack', label: 'Stack builder', id: 'stack' },
   { href: '#partners', label: 'Partners', id: 'partners' },
   { href: '#research', label: 'Origin', id: 'research' },
