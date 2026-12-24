@@ -4,8 +4,8 @@ const STEPS = [
   {
     name: 'Ingest',
     label: 'Connect',
-    title: 'Connect the material you already have.',
-    text: 'Bring documents, PDFs, tables, media, repositories, and datasets into one place. Mantis keeps the source attached to every record.',
+    title: 'Mantis connects the material you already have.',
+    text: 'Mantis brings documents, PDFs, tables, media, repositories, and datasets into one place and keeps the source attached to every record.',
     points: [
       'Google Workspace and Microsoft 365',
       'PDFs, images, audio, video, CSV, XLSX, H5AD',
@@ -16,7 +16,7 @@ const STEPS = [
   {
     name: 'Embed',
     label: 'Represent',
-    title: 'Give every record a place in one shared space.',
+    title: 'Mantis gives every record a place in one shared Space.',
     text: 'Each source becomes a vector in one representation. Choose managed OpenAI models or serve open models privately with vLLM, Space by Space.',
     points: [
       'OpenAI chat and embeddings',
@@ -28,7 +28,7 @@ const STEPS = [
   {
     name: 'Map',
     label: 'See',
-    title: 'Let structure become visible.',
+    title: 'Mantis makes the structure visible.',
     text: 'Clustering and layout turn thousands of dimensions into geography. Similar records gather, outliers stand apart, and every cluster gets a name.',
     points: [
       'Automatic clusters with readable names',
@@ -40,8 +40,8 @@ const STEPS = [
   {
     name: 'Compose',
     label: 'Ask',
-    title: 'Ask the map with an agent beside you.',
-    text: 'Composer and MantisGPT read the same map your team sees. They search, highlight clusters, compare groups, and answer with citations.',
+    title: 'Composer and MantisGPT read the same map your team sees.',
+    text: 'They search the map, highlight clusters, compare groups, and answer with citations, so people see the evidence behind every response.',
     points: [
       'Map-grounded answers with evidence links',
       'Narration, summarisation and group comparison',
@@ -52,8 +52,8 @@ const STEPS = [
   {
     name: 'Act',
     label: 'Scale',
-    title: 'Carry the work into workflows.',
-    text: 'Take mapped evidence into node-based workflows, scheduled runs, shared journeys, and your own products through MCP, the CLI, SDK, and API.',
+    title: 'Teams carry the work into workflows.',
+    text: 'Teams take mapped evidence into node-based workflows, scheduled runs, shared journeys, and their own products through MCP, the CLI, SDK, and API.',
     points: [
       'Visual workflows and scheduled runs',
       'Shared journeys, vignettes and reusable panels',
